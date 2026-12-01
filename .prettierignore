@@ -1,0 +1,8 @@
+dist
+node_modules
+design
+docs
+package-lock.json
+src/routeTree.gen.ts
+*.md
+src/interface/theme/tokens.css

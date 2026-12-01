@@ -1,0 +1,182 @@
+// Captures des écrans du lot 1 (plan, 7.5) en 402 × 874 et 375 × 812, clair et sombre, à côté des captures des
+// maquettes rendues par le même Chromium. Comparaison à l'œil (pas de comparaison au pixel : polices différentes).
+// Contrôle automatique : aucun débordement horizontal ni libellé de bouton ou d'étiquette tronqué (critère 4).
+import { expect, test, type Page } from "@playwright/test";
+import { pathToFileURL } from "node:url";
+import { figerDateDesMaquettes, ouvrirOnglet, seConnecter } from "./aide";
+import { chargerCommandesDemonstration, chargerDemonstration } from "./donnees-demonstration";
+
+const formats = [
+  { nom: "402", width: 402, height: 874 },
+  { nom: "375", width: 375, height: 812 },
+] as const;
+const dossier = "test-results/captures-lot-1";
+
+async function verifierSansDebordement(page: Page) {
+  const debordements = await page.evaluate(() => {
+    const trop = (e: Element) => e.scrollWidth > e.clientWidth + 1;
+    const page = document.scrollingElement!;
+    const libelles = [...document.querySelectorAll("button, label, a, h1, h2")]
+      .filter(
+        (e) => !e.closest(".truncate") && !e.classList.contains("truncate") && e.clientWidth > 0 && trop(e),
+      )
+      .map((e) => e.textContent?.trim());
+    return { page: page.scrollWidth > window.innerWidth, libelles };
+  });
+  expect(debordements).toEqual({ page: false, libelles: [] });
+}
+
+for (const format of formats) {
+  for (const sombre of [false, true]) {
+    const theme = sombre ? "sombre" : "clair";
+    test.describe(`écrans ${format.nom} ${theme}`, () => {
+      test.use({
+        viewport: { width: format.width, height: format.height },
+        colorScheme: sombre ? "dark" : "light",
+      });
+
+      test("Vendeurs, Vendeur, formulaires, Transporteurs, Plus", async ({ page }) => {
+        await seConnecter(page);
+        const ids = await chargerDemonstration(page);
+        const ecrans: [string, string, string][] = [
+          ["vendeurs", "/vendeurs", "ligne-de-vendeur"],
+          ["vendeur", `/vendeurs/${ids["Altitude Running"]}`, "en-tete-compact"],
+          ["vendeur-formulaire", `/vendeurs/${ids["Altitude Running"]}/modifier`, "en-tete-de-feuille"],
+          ["transporteurs", "/transporteurs", "ligne-de-transporteur"],
+          [
+            "transporteur-formulaire",
+            `/transporteurs/${ids["transporteur:Colissimo"]}/modifier`,
+            "en-tete-de-feuille",
+          ],
+          ["plus", "/plus", "liste-groupee"],
+        ];
+        for (const [nom, adresse, composant] of ecrans) {
+          // Navigation interne : le dépôt mémoire vit dans la page, un rechargement le viderait.
+          await page.evaluate((a) => {
+            history.pushState({}, "", a);
+            dispatchEvent(new PopStateEvent("popstate"));
+          }, adresse);
+          await expect(page.locator(`[data-composant="${composant}"]`).first()).toBeVisible();
+          if (nom === "transporteur-formulaire")
+            await page.getByLabel("Numéro d'essai").fill("6A12345678901");
+          await verifierSansDebordement(page);
+          await page.screenshot({ path: `${dossier}/${nom}-${format.nom}-${theme}.png`, fullPage: true });
+        }
+
+        // Onglet « JSON IA » (plan, section 6), puis formulaire pré-rempli avec l'aperçu des changements.
+        await page.evaluate((a) => {
+          history.pushState({}, "", a);
+          dispatchEvent(new PopStateEvent("popstate"));
+        }, `/vendeurs/${ids["Altitude Running"]}/modifier`);
+        await page.getByRole("radio", { name: "JSON IA" }).click();
+        await page.getByLabel("Réponse JSON").fill('{"type": "commande", "version_schema": 1}');
+        await page.getByRole("button", { name: "Vérifier et pré-remplir" }).click();
+        await expect(page.locator('[data-composant="liste-erreurs-validation"]')).toBeVisible();
+        await verifierSansDebordement(page);
+        await page.screenshot({
+          path: `${dossier}/vendeur-json-ia-${format.nom}-${theme}.png`,
+          fullPage: true,
+        });
+        await page.getByLabel("Réponse JSON").fill(
+          JSON.stringify({
+            type: "vendeur",
+            version_schema: 1,
+            nom: "Altitude Running",
+            politique: { delai_retour_jours: 30, modes_retour: ["point_relais", "magasin"] },
+            transporteur_habituel: "Chronopost",
+            source_politique: { url: "https://www.altitude-running.exemple/cgv", consultee_le: "2026-11-30" },
+          }),
+        );
+        await page.getByRole("button", { name: "Vérifier et pré-remplir" }).click();
+        await expect(page.locator('[data-composant="apercu-des-changements"]')).toBeVisible();
+        await verifierSansDebordement(page);
+        await page.screenshot({
+          path: `${dossier}/vendeur-pre-rempli-${format.nom}-${theme}.png`,
+          fullPage: true,
+        });
+      });
+    });
+  }
+}
+
+// Lot 2 : Commandes, Commande (trois états), formulaire, feuille « Ajouter », Réglages, au jeudi 17/12/2026.
+for (const format of formats) {
+  for (const sombre of [false, true]) {
+    const theme = sombre ? "sombre" : "clair";
+    test.describe(`lot 2, écrans ${format.nom} ${theme}`, () => {
+      test.use({
+        viewport: { width: format.width, height: format.height },
+        colorScheme: sombre ? "dark" : "light",
+      });
+
+      test("Commandes, Commande, formulaire, Ajouter, Réglages", async ({ page }) => {
+        await figerDateDesMaquettes(page);
+        await seConnecter(page);
+        const ids = await chargerCommandesDemonstration(page, await chargerDemonstration(page));
+        const aller = async (adresse: string, composant: string) => {
+          await page.evaluate((a) => {
+            history.pushState({}, "", a);
+            dispatchEvent(new PopStateEvent("popstate"));
+          }, adresse);
+          await expect(page.locator(`[data-composant="${composant}"]`).first()).toBeVisible();
+        };
+        const capturer = async (nom: string) => {
+          await verifierSansDebordement(page);
+          await page.screenshot({
+            path: `${dossier.replace("lot-1", "lot-2")}/${nom}-${format.nom}-${theme}.png`,
+            fullPage: true,
+          });
+        };
+        await ouvrirOnglet(page, "Commandes");
+        await expect(page.locator('[data-composant="carte-de-commande"]').first()).toBeVisible();
+        await capturer("commandes");
+        await aller(`/commandes/${ids["AR-48213"]}`, "bloc-echeance-detaille");
+        await capturer("commande-recue-reportee");
+        await aller(`/commandes/${ids["PLC-118873"]}`, "bloc-echeance-detaille");
+        await capturer("commande-place-de-marche");
+        await aller(`/commandes/${ids["ML-77120"]}`, "bloc-echeance-detaille");
+        await capturer("commande-partiellement-recue");
+        await aller(`/commandes/${ids["AR-48213"]}/modifier`, "en-tete-de-feuille");
+        await capturer("commande-formulaire");
+        await aller("/reglages", "en-tete-compact");
+        await capturer("reglages");
+        await aller("/commandes", "carte-de-commande");
+        await page
+          .getByRole("navigation", { name: "Navigation principale" })
+          .getByRole("button", { name: "Ajouter" })
+          .click();
+        await expect(page.getByRole("dialog", { name: "Ajouter" })).toBeVisible();
+        await capturer("ajouter");
+      });
+    });
+  }
+}
+
+// Les maquettes chargent Tailwind depuis jsdelivr : seulement à la demande (npm run captures), pas dans la CI.
+test.describe("maquettes", () => {
+  test.skip(!process.env.CAPTURES, "captures des maquettes : npm run captures");
+  test.use({ viewport: { width: 1200, height: 1000 } });
+  for (const maquette of [
+    "vendeurs",
+    "vendeur-detail",
+    "vendeur-formulaire",
+    "transporteurs",
+    "transporteur-formulaire",
+    "plus",
+    "commandes",
+    "commande-detail",
+    "commande-formulaire",
+    "ajouter",
+    "reglages",
+  ]) {
+    test(maquette, async ({ page }) => {
+      await page.goto(pathToFileURL(`design/ecrans/${maquette}.html`).href);
+      const cadres = page.locator("figure .iphone");
+      await expect(cadres.first()).toBeVisible();
+      await page.waitForTimeout(500); // le script Tailwind de la maquette applique les styles après le chargement
+      await cadres.first().screenshot({ path: `${dossier}/maquette-${maquette}-clair.png` });
+      if ((await cadres.count()) > 1)
+        await cadres.nth(1).screenshot({ path: `${dossier}/maquette-${maquette}-sombre.png` });
+    });
+  }
+});

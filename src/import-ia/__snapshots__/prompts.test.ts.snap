@@ -1,0 +1,97 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`genererPrompt « vendeur » (plan, 6.2 ; modèle du prompt de TrailRaceAtlas) > fige le texte, avec et sans adresse > avec adresse 1`] = `
+"Tu remplis la fiche d'un vendeur en ligne pour mon suivi d'achats : sa politique de retour et son service client.
+
+Vendeur : https://www.amazon.fr
+
+Méthode :
+1. Pars de cette adresse et trouve toi-même, sur le même site, les pages qui parlent des retours : conditions générales de vente (CGV), politique ou conditions de retour, droit de rétractation, aide ou FAQ « retours et remboursements », livraison, contact. Leurs liens sont souvent en bas de page. Les CGV sont la source la plus complète : ouvre-les, même en PDF.
+2. Si tu ne les trouves pas en naviguant, fais une recherche web « nom du vendeur conditions de retour » et ne retiens que les pages du site du vendeur.
+3. N'écris que ce que tu as lu. Ce que tu n'as pas trouvé reste à null ou []. Ne déduis rien : un retour n'est gratuit que si c'est écrit.
+4. Si les règles varient (produits vendus par le site ou par des vendeurs tiers, catégories d'articles, abonnement…), remplis la fiche pour les produits vendus et expédiés par le site lui-même, et résume les exceptions dans "notes".
+5. Si le vendeur ou le transporteur porte l'un des noms que j'ai déjà enregistrés, reprends ce nom exactement : vendeurs : altitude Running; Électro Discount; Placéo ; transporteurs : Colissimo; Mondial Relay.
+6. Réponds uniquement avec le JSON ci-dessous, rempli, sans texte autour ni balise de code, avec les adresses web en clair (pas de lien Markdown). Garde "type" et "version_schema" tels quels.
+
+{
+  "type": "vendeur",
+  "version_schema": 1,
+  "nom": "Nom commercial du vendeur, ex. Altitude Running",
+  "site_web": "Adresse de la page d'accueil du site",
+  "domaine": "Domaine du site, sans www, ex. altitude-running.fr",
+  "nature": "boutique (vend ses propres produits), place_de_marche (accueille aussi des vendeurs tiers), vendeur_tiers (professionnel qui vend sur une place de marché) ou particulier",
+  "politique": {
+    "delai_retour_jours": "Nombre : délai de retour en jours, ou null",
+    "depart_delai": "commande, expedition, reception_article ou reception_complete : point de départ de ce délai, ou null",
+    "droit_retractation_legal": "true pour un professionnel, false pour un particulier",
+    "retour_gratuit": "true ou false, ou null si ce n'est pas écrit",
+    "cout_retour": "Nombre en euros avec un point, ex. 4.90, si le retour est payant ; sinon null",
+    "modes_retour": [
+      "point_relais, bureau_de_poste, magasin ou enlevement : un mode par élément"
+    ],
+    "delai_envoi_jours": "Nombre : jours accordés pour expédier le colis après la déclaration du retour, ou null",
+    "delai_remboursement_jours": "Nombre : délai de remboursement annoncé, en jours, ou null"
+  },
+  "liens": {
+    "portail_retour": "Adresse de la page ou du formulaire pour déclarer un retour, ou null",
+    "service_client_email": "E-mail du service client, ou null",
+    "service_client_telephone": "Téléphone du service client, ou null",
+    "service_client_page": "Adresse de la page de contact, ou null"
+  },
+  "transporteur_habituel": "Transporteur des retours, s'il est nommé, ou null",
+  "notes": "Exceptions utiles : articles non retournables, délais différents selon les produits, ou null",
+  "source_politique": {
+    "url": "Adresse de la page la plus complète que tu as lue sur les retours (souvent les CGV)",
+    "consultee_le": "Date de ta lecture, AAAA-MM-JJ (nous sommes le 2026-12-17)"
+  },
+  "remarques": "Une ou deux phrases : ce que tu n'as pas trouvé"
+}"
+`;
+
+exports[`genererPrompt « vendeur » (plan, 6.2 ; modèle du prompt de TrailRaceAtlas) > fige le texte, avec et sans adresse > sans adresse 1`] = `
+"Tu remplis la fiche d'un vendeur en ligne pour mon suivi d'achats : sa politique de retour et son service client.
+
+Vendeur : voir le document joint à ce message (conditions de retour, CGV ou capture d'écran)
+
+Méthode :
+1. Lis le document joint.
+2. S'il donne l'adresse du site et que tu peux naviguer, complète avec les pages du site qui parlent des retours : conditions générales de vente (CGV), politique de retour, droit de rétractation, aide, contact.
+3. N'écris que ce que tu as lu. Ce que tu n'as pas trouvé reste à null ou []. Ne déduis rien : un retour n'est gratuit que si c'est écrit.
+4. Si les règles varient (produits vendus par le site ou par des vendeurs tiers, catégories d'articles, abonnement…), remplis la fiche pour les produits vendus et expédiés par le site lui-même, et résume les exceptions dans "notes".
+5. Si le vendeur ou le transporteur porte l'un des noms que j'ai déjà enregistrés, reprends ce nom exactement : vendeurs : altitude Running; Électro Discount; Placéo ; transporteurs : Colissimo; Mondial Relay.
+6. Réponds uniquement avec le JSON ci-dessous, rempli, sans texte autour ni balise de code, avec les adresses web en clair (pas de lien Markdown). Garde "type" et "version_schema" tels quels.
+
+{
+  "type": "vendeur",
+  "version_schema": 1,
+  "nom": "Nom commercial du vendeur, ex. Altitude Running",
+  "site_web": "Adresse de la page d'accueil du site",
+  "domaine": "Domaine du site, sans www, ex. altitude-running.fr",
+  "nature": "boutique (vend ses propres produits), place_de_marche (accueille aussi des vendeurs tiers), vendeur_tiers (professionnel qui vend sur une place de marché) ou particulier",
+  "politique": {
+    "delai_retour_jours": "Nombre : délai de retour en jours, ou null",
+    "depart_delai": "commande, expedition, reception_article ou reception_complete : point de départ de ce délai, ou null",
+    "droit_retractation_legal": "true pour un professionnel, false pour un particulier",
+    "retour_gratuit": "true ou false, ou null si ce n'est pas écrit",
+    "cout_retour": "Nombre en euros avec un point, ex. 4.90, si le retour est payant ; sinon null",
+    "modes_retour": [
+      "point_relais, bureau_de_poste, magasin ou enlevement : un mode par élément"
+    ],
+    "delai_envoi_jours": "Nombre : jours accordés pour expédier le colis après la déclaration du retour, ou null",
+    "delai_remboursement_jours": "Nombre : délai de remboursement annoncé, en jours, ou null"
+  },
+  "liens": {
+    "portail_retour": "Adresse de la page ou du formulaire pour déclarer un retour, ou null",
+    "service_client_email": "E-mail du service client, ou null",
+    "service_client_telephone": "Téléphone du service client, ou null",
+    "service_client_page": "Adresse de la page de contact, ou null"
+  },
+  "transporteur_habituel": "Transporteur des retours, s'il est nommé, ou null",
+  "notes": "Exceptions utiles : articles non retournables, délais différents selon les produits, ou null",
+  "source_politique": {
+    "url": "Adresse de la page la plus complète que tu as lue sur les retours (souvent les CGV)",
+    "consultee_le": "Date de ta lecture, AAAA-MM-JJ (nous sommes le 2026-12-17)"
+  },
+  "remarques": "Une ou deux phrases : ce que tu n'as pas trouvé"
+}"
+`;

@@ -1,0 +1,1286 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Butoir · maquette · Détail d'une commande</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../cadre/cadre.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-urgency-overdue: var(--urgency-overdue);
+  --color-urgency-overdue-foreground: var(--urgency-overdue-foreground);
+  --color-urgency-urgent: var(--urgency-urgent);
+  --color-urgency-urgent-foreground: var(--urgency-urgent-foreground);
+  --color-urgency-soon: var(--urgency-soon);
+  --color-urgency-soon-foreground: var(--urgency-soon-foreground);
+  --color-urgency-later: var(--urgency-later);
+  --color-urgency-later-foreground: var(--urgency-later-foreground);
+  --color-urgency-none: var(--urgency-none);
+  --color-urgency-none-foreground: var(--urgency-none-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-ai-filled: var(--ai-filled);
+  --color-ai-filled-foreground: var(--ai-filled-foreground);
+  --shadow-card: var(--elevation-card);
+  --shadow-sheet: var(--elevation-sheet);
+  --font-sans: var(--font-family-sans);
+  --font-mono: var(--font-family-mono);
+  --text-caption: var(--type-caption-size);
+  --text-caption--line-height: var(--type-caption-leading);
+  --text-footnote: var(--type-footnote-size);
+  --text-footnote--line-height: var(--type-footnote-leading);
+  --text-subhead: var(--type-subhead-size);
+  --text-subhead--line-height: var(--type-subhead-leading);
+  --text-body: var(--type-body-size);
+  --text-body--line-height: var(--type-body-leading);
+  --text-headline: var(--type-headline-size);
+  --text-headline--line-height: var(--type-headline-leading);
+  --text-title: var(--type-title-size);
+  --text-title--line-height: var(--type-title-leading);
+  --text-large-title: var(--type-large-title-size);
+  --text-large-title--line-height: var(--type-large-title-leading);
+  --font-weight-regular: var(--weight-regular);
+  --font-weight-medium: var(--weight-medium);
+  --font-weight-semibold: var(--weight-semibold);
+  --font-weight-bold: var(--weight-bold);
+  --spacing: var(--space-unit);
+  --radius-sm: var(--corner-sm);
+  --radius-md: var(--corner-md);
+  --radius-lg: var(--corner-lg);
+  --radius-xl: var(--corner-xl);
+  --ease-standard: var(--motion-ease);
+}
+  </style>
+</head>
+<body>
+  <main class="planche">
+    <figure class="etat">
+      <figcaption>Contenu · clair (reçue, délai reporté)</figcaption>
+      <div class="iphone theme-light font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+                <header class="safe-top px-2 pb-2 bg-background border-b border-border shrink-0 flex items-center justify-between gap-2" data-composant="en-tete-compact" data-variante="secondaire">
+          <a href="commandes.html" class="min-h-11 px-2 inline-flex items-center gap-1 text-body font-medium text-primary shrink-0"><svg data-icon="chevron-left" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Commandes</span></a>
+          <h1 class="text-body font-semibold text-foreground truncate">AR-48213</h1>
+          <div class="min-w-11 flex justify-end shrink-0"><a href="commande-formulaire.html" class="min-h-11 px-2 inline-flex items-center text-body font-medium text-primary">Modifier</a></div>
+        </header>
+        <div class="flex-1 overflow-hidden px-4 py-3 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-footnote text-muted-foreground">Boutique · altitude-running.fr</p>
+              <h2 class="text-title font-bold text-foreground">Altitude Running</h2>
+              <p class="text-footnote text-muted-foreground tabular-nums">Passée le sam. 28/11/2026 · 189,90&nbsp;€ (livraison offerte)</p>
+            </div>
+            <button type="button" aria-label="Copier AR-48213" class="min-h-11 min-w-11 rounded-full bg-card text-foreground inline-flex items-center justify-center shrink-0"><svg data-icon="copy" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+          </div>
+
+          <!-- Bloc d'échéance détaillé -->
+          <section class="rounded-lg bg-card p-4 space-y-3" data-composant="bloc-echeance-detaille" data-variante="report-prudence">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-caption font-semibold uppercase tracking-wide text-muted-foreground">Date limite de retour</p>
+                <p class="text-title font-bold text-foreground tabular-nums">lun. 21/12/2026</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-urgent text-urgency-urgent-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="urgent"><svg data-icon="clock" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Urgent · dans 2 jours</span></span>
+            </div>
+            <div class="space-y-1.5" data-composant="jalon-segmente" data-variante="urgent"><div class="flex items-center gap-1" aria-hidden="true"><span class="h-1.5 flex-1 rounded-full bg-urgency-urgent"></span><span class="h-1.5 flex-1 rounded-full bg-urgency-urgent"></span><span class="h-1.5 flex-1 rounded-full bg-urgency-urgent"></span><span class="h-1.5 flex-1 rounded-full bg-border"></span><span class="h-3.5 w-0.5 rounded-full bg-foreground shrink-0"></span><span class="h-4 w-1 rounded-full bg-urgency-urgent shrink-0"></span></div><p class="text-caption text-muted-foreground tabular-nums">reportée du samedi 19/12 au lundi 21/12 (week-end)</p></div>
+            <div class="text-footnote text-muted-foreground space-y-1">
+              <p>Origine&nbsp;: Délai légal (14 jours après réception)</p>
+              <p class="font-medium text-foreground">Par prudence, les rappels visent le samedi 19/12</p>
+            </div>
+            <div class="pt-3 border-t border-border space-y-1.5">
+              <a href="retour-formulaire.html" class="w-full min-h-11 px-5 rounded-full bg-primary text-primary-foreground text-body font-semibold inline-flex items-center justify-center">Créer un retour</a>
+              <button type="button" class="w-full min-h-11 px-4 rounded-full text-primary text-subhead font-semibold inline-flex items-center justify-center gap-1"><span>Je garde tout</span><svg data-icon="chevron-right" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            </div>
+          </section>
+
+          <!-- Articles -->
+          <section class="space-y-2">
+            <h3 class="text-caption font-semibold uppercase tracking-wide text-muted-foreground">Articles (2)</h3>
+            <div class="rounded-lg bg-card divide-y divide-border overflow-hidden">
+              <div class="p-3.5 space-y-1" data-composant="ligne-d-article" data-variante="a-retourner">
+                <div class="flex items-start justify-between gap-2">
+                  <p class="text-subhead font-semibold text-foreground line-clamp-2">Veste coupe-vent de trail — Homme — M — Bleu nuit</p>
+                  <span class="text-subhead font-semibold text-foreground tabular-nums shrink-0">129,90&nbsp;€</span>
+                </div>
+                <p class="text-caption text-muted-foreground tabular-nums">Réf. VCV-H-M-BN · Qté 1 · Reçu le 05/12/2026</p>
+                <span class="inline-block px-2 py-0.5 rounded-full bg-warning text-warning-foreground text-caption font-semibold">À retourner</span>
+              </div>
+              <div class="p-3.5 space-y-1" data-composant="ligne-d-article" data-variante="recu">
+                <div class="flex items-start justify-between gap-2">
+                  <p class="text-subhead font-semibold text-foreground line-clamp-2">Collant long de course — M</p>
+                  <span class="text-subhead font-semibold text-foreground tabular-nums shrink-0">60,00&nbsp;€</span>
+                </div>
+                <p class="text-caption text-muted-foreground tabular-nums">Réf. CLC-M · Qté 1 · Reçu le 05/12/2026</p>
+                <span class="inline-block px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Reçu</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Colis -->
+          <section class="space-y-2">
+            <h3 class="text-caption font-semibold uppercase tracking-wide text-muted-foreground">Colis (1)</h3>
+            <div class="rounded-lg bg-card p-4 space-y-2.5" data-composant="carte-de-colis" data-variante="recu">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-subhead font-semibold text-foreground">Colissimo · <span class="font-mono">6A12345678901</span></p>
+                  <p class="text-caption text-muted-foreground tabular-nums">Reçu le sam. 05/12/2026 · 2 articles</p>
+                </div>
+                <button type="button" aria-label="Copier le suivi" class="min-h-11 min-w-11 rounded-full bg-secondary text-secondary-foreground inline-flex items-center justify-center shrink-0"><svg data-icon="copy" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+              </div>
+              <a href="commande-detail.html" class="min-h-11 px-4 rounded-full bg-secondary text-primary text-footnote font-semibold inline-flex items-center justify-center gap-1.5 w-full"><span>Suivre le colis</span><svg data-icon="external-link" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+          </section>
+
+          <!-- Retours liés & Politique -->
+          <section class="rounded-lg bg-card p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-subhead font-semibold text-foreground">Retour lié · À déclarer</h3>
+              <a href="retour-detail.html" class="text-footnote font-semibold text-primary inline-flex items-center gap-0.5"><span>Ouvrir</span><svg data-icon="chevron-right" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+            </div>
+            <p class="text-caption text-muted-foreground">Veste coupe-vent de trail · 129,90&nbsp;€ attendus</p>
+          </section>
+
+          <section class="rounded-lg bg-card p-4 space-y-2 text-footnote text-muted-foreground">
+            <p class="font-semibold text-foreground">Politique d'Altitude Running</p>
+            <p>14 jours après réception complète ; retour gratuit en point relais ou en bureau de poste ; remboursement sous 10 jours.</p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="vendeur-detail.html" class="text-primary font-semibold inline-flex items-center gap-1"><span>Portail de retour</span><svg data-icon="external-link" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+              <a href="vendeur-detail.html" class="text-primary font-semibold inline-flex items-center gap-1"><span>Page de la commande</span><svg data-icon="external-link" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+          </section>
+
+          <div class="pt-2 space-y-2 pb-6">
+            <button type="button" class="w-full min-h-11 rounded-full bg-secondary text-secondary-foreground text-subhead font-semibold">Archiver</button>
+            <button type="button" class="w-full min-h-11 rounded-full text-destructive text-subhead font-semibold">Supprimer</button>
+          </div>
+        </div>
+        
+                <nav aria-label="Navigation principale" class="mt-auto shrink-0 tabbar-surface border-t border-border px-1 pt-1.5 safe-bottom grid grid-cols-5" data-composant="barre-d-onglets" data-variante="commandes">
+          <a href="a-traiter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="inbox" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-bold inline-flex items-center justify-center tabular-nums">5</span></span>
+            <span class="text-caption font-medium">À traiter</span>
+          </a>
+          <a href="commandes.html" aria-current="page" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-primary">
+            <span class="relative"><svg data-icon="package" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <span class="text-caption font-semibold">Commandes</span>
+          </a>
+          <a href="ajouter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="plus-circle" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+            <span class="text-caption font-medium">Ajouter</span>
+          </a>
+          <a href="retours.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="rotate-ccw" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span class="text-caption font-medium">Retours</span>
+          </a>
+          <a href="plus.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="more-horizontal" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></span>
+            <span class="text-caption font-medium">Plus</span>
+          </a>
+        </nav>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Contenu · sombre</figcaption>
+      <div class="iphone theme-dark font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+                <header class="safe-top px-2 pb-2 bg-background border-b border-border shrink-0 flex items-center justify-between gap-2" data-composant="en-tete-compact" data-variante="secondaire">
+          <a href="commandes.html" class="min-h-11 px-2 inline-flex items-center gap-1 text-body font-medium text-primary shrink-0"><svg data-icon="chevron-left" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Commandes</span></a>
+          <h1 class="text-body font-semibold text-foreground truncate">AR-48213</h1>
+          <div class="min-w-11 flex justify-end shrink-0"><a href="commande-formulaire.html" class="min-h-11 px-2 inline-flex items-center text-body font-medium text-primary">Modifier</a></div>
+        </header>
+        <div class="flex-1 overflow-hidden px-4 py-3 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-footnote text-muted-foreground">Boutique · altitude-running.fr</p>
+              <h2 class="text-title font-bold text-foreground">Altitude Running</h2>
+              <p class="text-footnote text-muted-foreground tabular-nums">Passée le sam. 28/11/2026 · 189,90&nbsp;€ (livraison offerte)</p>
+            </div>
+            <button type="button" aria-label="Copier AR-48213" class="min-h-11 min-w-11 rounded-full bg-card text-foreground inline-flex items-center justify-center shrink-0"><svg data-icon="copy" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+          </div>
+
+          <!-- Bloc d'échéance détaillé -->
+          <section class="rounded-lg bg-card p-4 space-y-3" data-composant="bloc-echeance-detaille" data-variante="report-prudence">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-caption font-semibold uppercase tracking-wide text-muted-foreground">Date limite de retour</p>
+                <p class="text-title font-bold text-foreground tabular-nums">lun. 21/12/2026</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-urgent text-urgency-urgent-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="urgent"><svg data-icon="clock" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Urgent · dans 2 jours</span></span>
+            </div>
+            <div class="space-y-1.5" data-composant="jalon-segmente" data-variante="urgent"><div class="flex items-center gap-1" aria-hidden="true"><span class="h-1.5 flex-1 rounded-full bg-urgency-urgent"></span><span class="h-1.5 flex-1 rounded-full bg-urgency-urgent"></span><span class="h-1.5 flex-1 rounded-full bg-urgency-urgent"></span><span class="h-1.5 flex-1 rounded-full bg-border"></span><span class="h-3.5 w-0.5 rounded-full bg-foreground shrink-0"></span><span class="h-4 w-1 rounded-full bg-urgency-urgent shrink-0"></span></div><p class="text-caption text-muted-foreground tabular-nums">reportée du samedi 19/12 au lundi 21/12 (week-end)</p></div>
+            <div class="text-footnote text-muted-foreground space-y-1">
+              <p>Origine&nbsp;: Délai légal (14 jours après réception)</p>
+              <p class="font-medium text-foreground">Par prudence, les rappels visent le samedi 19/12</p>
+            </div>
+            <div class="pt-3 border-t border-border space-y-1.5">
+              <a href="retour-formulaire.html" class="w-full min-h-11 px-5 rounded-full bg-primary text-primary-foreground text-body font-semibold inline-flex items-center justify-center">Créer un retour</a>
+              <button type="button" class="w-full min-h-11 px-4 rounded-full text-primary text-subhead font-semibold inline-flex items-center justify-center gap-1"><span>Je garde tout</span><svg data-icon="chevron-right" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            </div>
+          </section>
+
+          <!-- Articles -->
+          <section class="space-y-2">
+            <h3 class="text-caption font-semibold uppercase tracking-wide text-muted-foreground">Articles (2)</h3>
+            <div class="rounded-lg bg-card divide-y divide-border overflow-hidden">
+              <div class="p-3.5 space-y-1" data-composant="ligne-d-article" data-variante="a-retourner">
+                <div class="flex items-start justify-between gap-2">
+                  <p class="text-subhead font-semibold text-foreground line-clamp-2">Veste coupe-vent de trail — Homme — M — Bleu nuit</p>
+                  <span class="text-subhead font-semibold text-foreground tabular-nums shrink-0">129,90&nbsp;€</span>
+                </div>
+                <p class="text-caption text-muted-foreground tabular-nums">Réf. VCV-H-M-BN · Qté 1 · Reçu le 05/12/2026</p>
+                <span class="inline-block px-2 py-0.5 rounded-full bg-warning text-warning-foreground text-caption font-semibold">À retourner</span>
+              </div>
+              <div class="p-3.5 space-y-1" data-composant="ligne-d-article" data-variante="recu">
+                <div class="flex items-start justify-between gap-2">
+                  <p class="text-subhead font-semibold text-foreground line-clamp-2">Collant long de course — M</p>
+                  <span class="text-subhead font-semibold text-foreground tabular-nums shrink-0">60,00&nbsp;€</span>
+                </div>
+                <p class="text-caption text-muted-foreground tabular-nums">Réf. CLC-M · Qté 1 · Reçu le 05/12/2026</p>
+                <span class="inline-block px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Reçu</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Colis -->
+          <section class="space-y-2">
+            <h3 class="text-caption font-semibold uppercase tracking-wide text-muted-foreground">Colis (1)</h3>
+            <div class="rounded-lg bg-card p-4 space-y-2.5" data-composant="carte-de-colis" data-variante="recu">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-subhead font-semibold text-foreground">Colissimo · <span class="font-mono">6A12345678901</span></p>
+                  <p class="text-caption text-muted-foreground tabular-nums">Reçu le sam. 05/12/2026 · 2 articles</p>
+                </div>
+                <button type="button" aria-label="Copier le suivi" class="min-h-11 min-w-11 rounded-full bg-secondary text-secondary-foreground inline-flex items-center justify-center shrink-0"><svg data-icon="copy" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+              </div>
+              <a href="commande-detail.html" class="min-h-11 px-4 rounded-full bg-secondary text-primary text-footnote font-semibold inline-flex items-center justify-center gap-1.5 w-full"><span>Suivre le colis</span><svg data-icon="external-link" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+          </section>
+
+          <!-- Retours liés & Politique -->
+          <section class="rounded-lg bg-card p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-subhead font-semibold text-foreground">Retour lié · À déclarer</h3>
+              <a href="retour-detail.html" class="text-footnote font-semibold text-primary inline-flex items-center gap-0.5"><span>Ouvrir</span><svg data-icon="chevron-right" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+            </div>
+            <p class="text-caption text-muted-foreground">Veste coupe-vent de trail · 129,90&nbsp;€ attendus</p>
+          </section>
+
+          <section class="rounded-lg bg-card p-4 space-y-2 text-footnote text-muted-foreground">
+            <p class="font-semibold text-foreground">Politique d'Altitude Running</p>
+            <p>14 jours après réception complète ; retour gratuit en point relais ou en bureau de poste ; remboursement sous 10 jours.</p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="vendeur-detail.html" class="text-primary font-semibold inline-flex items-center gap-1"><span>Portail de retour</span><svg data-icon="external-link" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+              <a href="vendeur-detail.html" class="text-primary font-semibold inline-flex items-center gap-1"><span>Page de la commande</span><svg data-icon="external-link" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+          </section>
+
+          <div class="pt-2 space-y-2 pb-6">
+            <button type="button" class="w-full min-h-11 rounded-full bg-secondary text-secondary-foreground text-subhead font-semibold">Archiver</button>
+            <button type="button" class="w-full min-h-11 rounded-full text-destructive text-subhead font-semibold">Supprimer</button>
+          </div>
+        </div>
+        
+                <nav aria-label="Navigation principale" class="mt-auto shrink-0 tabbar-surface border-t border-border px-1 pt-1.5 safe-bottom grid grid-cols-5" data-composant="barre-d-onglets" data-variante="commandes">
+          <a href="a-traiter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="inbox" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-bold inline-flex items-center justify-center tabular-nums">5</span></span>
+            <span class="text-caption font-medium">À traiter</span>
+          </a>
+          <a href="commandes.html" aria-current="page" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-primary">
+            <span class="relative"><svg data-icon="package" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <span class="text-caption font-semibold">Commandes</span>
+          </a>
+          <a href="ajouter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="plus-circle" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+            <span class="text-caption font-medium">Ajouter</span>
+          </a>
+          <a href="retours.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="rotate-ccw" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span class="text-caption font-medium">Retours</span>
+          </a>
+          <a href="plus.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="more-horizontal" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></span>
+            <span class="text-caption font-medium">Plus</span>
+          </a>
+        </nav>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Contenu · clair · pleine hauteur</figcaption>
+      <div class="iphone theme-light font-sans pleine-hauteur">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+                <header class="safe-top px-2 pb-2 bg-background border-b border-border shrink-0 flex items-center justify-between gap-2" data-composant="en-tete-compact" data-variante="secondaire">
+          <a href="commandes.html" class="min-h-11 px-2 inline-flex items-center gap-1 text-body font-medium text-primary shrink-0"><svg data-icon="chevron-left" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Commandes</span></a>
+          <h1 class="text-body font-semibold text-foreground truncate">AR-48213</h1>
+          <div class="min-w-11 flex justify-end shrink-0"><a href="commande-formulaire.html" class="min-h-11 px-2 inline-flex items-center text-body font-medium text-primary">Modifier</a></div>
+        </header>
+        <div class="flex-1 overflow-hidden px-4 py-3 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-footnote text-muted-foreground">Boutique · altitude-running.fr</p>
+              <h2 class="text-title font-bold text-foreground">Altitude Running</h2>
+              <p class="text-footnote text-muted-foreground tabular-nums">Passée le sam. 28/11/2026 · 189,90&nbsp;€ (livraison offerte)</p>
+            </div>
+            <button type="button" aria-label="Copier AR-48213" class="min-h-11 min-w-11 rounded-full bg-card text-foreground inline-flex items-center justify-center shrink-0"><svg data-icon="copy" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+          </div>
+
+          <!-- Bloc d'échéance détaillé -->
+          <section class="rounded-lg bg-card p-4 space-y-3" data-composant="bloc-echeance-detaille" data-variante="report-prudence">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-caption font-semibold uppercase tracking-wide text-muted-foreground">Date limite de retour</p>
+                <p class="text-title font-bold text-foreground tabular-nums">lun. 21/12/2026</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-urgent text-urgency-urgent-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="urgent"><svg data-icon="clock" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Urgent · dans 2 jours</span></span>
+            </div>
+            <div class="space-y-1.5" data-composant="jalon-segmente" data-variante="urgent"><div class="flex items-center gap-1" aria-hidden="true"><span class="h-1.5 flex-1 rounded-full bg-urgency-urgent"></span><span class="h-1.5 flex-1 rounded-full bg-urgency-urgent"></span><span class="h-1.5 flex-1 rounded-full bg-urgency-urgent"></span><span class="h-1.5 flex-1 rounded-full bg-border"></span><span class="h-3.5 w-0.5 rounded-full bg-foreground shrink-0"></span><span class="h-4 w-1 rounded-full bg-urgency-urgent shrink-0"></span></div><p class="text-caption text-muted-foreground tabular-nums">reportée du samedi 19/12 au lundi 21/12 (week-end)</p></div>
+            <div class="text-footnote text-muted-foreground space-y-1">
+              <p>Origine&nbsp;: Délai légal (14 jours après réception)</p>
+              <p class="font-medium text-foreground">Par prudence, les rappels visent le samedi 19/12</p>
+            </div>
+            <div class="pt-3 border-t border-border space-y-1.5">
+              <a href="retour-formulaire.html" class="w-full min-h-11 px-5 rounded-full bg-primary text-primary-foreground text-body font-semibold inline-flex items-center justify-center">Créer un retour</a>
+              <button type="button" class="w-full min-h-11 px-4 rounded-full text-primary text-subhead font-semibold inline-flex items-center justify-center gap-1"><span>Je garde tout</span><svg data-icon="chevron-right" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            </div>
+          </section>
+
+          <!-- Articles -->
+          <section class="space-y-2">
+            <h3 class="text-caption font-semibold uppercase tracking-wide text-muted-foreground">Articles (2)</h3>
+            <div class="rounded-lg bg-card divide-y divide-border overflow-hidden">
+              <div class="p-3.5 space-y-1" data-composant="ligne-d-article" data-variante="a-retourner">
+                <div class="flex items-start justify-between gap-2">
+                  <p class="text-subhead font-semibold text-foreground line-clamp-2">Veste coupe-vent de trail — Homme — M — Bleu nuit</p>
+                  <span class="text-subhead font-semibold text-foreground tabular-nums shrink-0">129,90&nbsp;€</span>
+                </div>
+                <p class="text-caption text-muted-foreground tabular-nums">Réf. VCV-H-M-BN · Qté 1 · Reçu le 05/12/2026</p>
+                <span class="inline-block px-2 py-0.5 rounded-full bg-warning text-warning-foreground text-caption font-semibold">À retourner</span>
+              </div>
+              <div class="p-3.5 space-y-1" data-composant="ligne-d-article" data-variante="recu">
+                <div class="flex items-start justify-between gap-2">
+                  <p class="text-subhead font-semibold text-foreground line-clamp-2">Collant long de course — M</p>
+                  <span class="text-subhead font-semibold text-foreground tabular-nums shrink-0">60,00&nbsp;€</span>
+                </div>
+                <p class="text-caption text-muted-foreground tabular-nums">Réf. CLC-M · Qté 1 · Reçu le 05/12/2026</p>
+                <span class="inline-block px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Reçu</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Colis -->
+          <section class="space-y-2">
+            <h3 class="text-caption font-semibold uppercase tracking-wide text-muted-foreground">Colis (1)</h3>
+            <div class="rounded-lg bg-card p-4 space-y-2.5" data-composant="carte-de-colis" data-variante="recu">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-subhead font-semibold text-foreground">Colissimo · <span class="font-mono">6A12345678901</span></p>
+                  <p class="text-caption text-muted-foreground tabular-nums">Reçu le sam. 05/12/2026 · 2 articles</p>
+                </div>
+                <button type="button" aria-label="Copier le suivi" class="min-h-11 min-w-11 rounded-full bg-secondary text-secondary-foreground inline-flex items-center justify-center shrink-0"><svg data-icon="copy" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+              </div>
+              <a href="commande-detail.html" class="min-h-11 px-4 rounded-full bg-secondary text-primary text-footnote font-semibold inline-flex items-center justify-center gap-1.5 w-full"><span>Suivre le colis</span><svg data-icon="external-link" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+          </section>
+
+          <!-- Retours liés & Politique -->
+          <section class="rounded-lg bg-card p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-subhead font-semibold text-foreground">Retour lié · À déclarer</h3>
+              <a href="retour-detail.html" class="text-footnote font-semibold text-primary inline-flex items-center gap-0.5"><span>Ouvrir</span><svg data-icon="chevron-right" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+            </div>
+            <p class="text-caption text-muted-foreground">Veste coupe-vent de trail · 129,90&nbsp;€ attendus</p>
+          </section>
+
+          <section class="rounded-lg bg-card p-4 space-y-2 text-footnote text-muted-foreground">
+            <p class="font-semibold text-foreground">Politique d'Altitude Running</p>
+            <p>14 jours après réception complète ; retour gratuit en point relais ou en bureau de poste ; remboursement sous 10 jours.</p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="vendeur-detail.html" class="text-primary font-semibold inline-flex items-center gap-1"><span>Portail de retour</span><svg data-icon="external-link" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+              <a href="vendeur-detail.html" class="text-primary font-semibold inline-flex items-center gap-1"><span>Page de la commande</span><svg data-icon="external-link" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+          </section>
+
+          <div class="pt-2 space-y-2 pb-6">
+            <button type="button" class="w-full min-h-11 rounded-full bg-secondary text-secondary-foreground text-subhead font-semibold">Archiver</button>
+            <button type="button" class="w-full min-h-11 rounded-full text-destructive text-subhead font-semibold">Supprimer</button>
+          </div>
+        </div>
+        
+                <nav aria-label="Navigation principale" class="mt-auto shrink-0 tabbar-surface border-t border-border px-1 pt-1.5 safe-bottom grid grid-cols-5" data-composant="barre-d-onglets" data-variante="commandes">
+          <a href="a-traiter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="inbox" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-bold inline-flex items-center justify-center tabular-nums">5</span></span>
+            <span class="text-caption font-medium">À traiter</span>
+          </a>
+          <a href="commandes.html" aria-current="page" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-primary">
+            <span class="relative"><svg data-icon="package" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <span class="text-caption font-semibold">Commandes</span>
+          </a>
+          <a href="ajouter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="plus-circle" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+            <span class="text-caption font-medium">Ajouter</span>
+          </a>
+          <a href="retours.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="rotate-ccw" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span class="text-caption font-medium">Retours</span>
+          </a>
+          <a href="plus.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="more-horizontal" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></span>
+            <span class="text-caption font-medium">Plus</span>
+          </a>
+        </nav>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Contenu · clair · 375 px</figcaption>
+      <div class="iphone theme-light font-sans etroit">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+                <header class="safe-top px-2 pb-2 bg-background border-b border-border shrink-0 flex items-center justify-between gap-2" data-composant="en-tete-compact" data-variante="secondaire">
+          <a href="commandes.html" class="min-h-11 px-2 inline-flex items-center gap-1 text-body font-medium text-primary shrink-0"><svg data-icon="chevron-left" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Commandes</span></a>
+          <h1 class="text-body font-semibold text-foreground truncate">AR-48213</h1>
+          <div class="min-w-11 flex justify-end shrink-0"><a href="commande-formulaire.html" class="min-h-11 px-2 inline-flex items-center text-body font-medium text-primary">Modifier</a></div>
+        </header>
+        <div class="flex-1 overflow-hidden px-4 py-3 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-footnote text-muted-foreground">Boutique · altitude-running.fr</p>
+              <h2 class="text-title font-bold text-foreground">Altitude Running</h2>
+              <p class="text-footnote text-muted-foreground tabular-nums">Passée le sam. 28/11/2026 · 189,90&nbsp;€ (livraison offerte)</p>
+            </div>
+            <button type="button" aria-label="Copier AR-48213" class="min-h-11 min-w-11 rounded-full bg-card text-foreground inline-flex items-center justify-center shrink-0"><svg data-icon="copy" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+          </div>
+
+          <!-- Bloc d'échéance détaillé -->
+          <section class="rounded-lg bg-card p-4 space-y-3" data-composant="bloc-echeance-detaille" data-variante="report-prudence">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-caption font-semibold uppercase tracking-wide text-muted-foreground">Date limite de retour</p>
+                <p class="text-title font-bold text-foreground tabular-nums">lun. 21/12/2026</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-urgent text-urgency-urgent-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="urgent"><svg data-icon="clock" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Urgent · dans 2 jours</span></span>
+            </div>
+            <div class="space-y-1.5" data-composant="jalon-segmente" data-variante="urgent"><div class="flex items-center gap-1" aria-hidden="true"><span class="h-1.5 flex-1 rounded-full bg-urgency-urgent"></span><span class="h-1.5 flex-1 rounded-full bg-urgency-urgent"></span><span class="h-1.5 flex-1 rounded-full bg-urgency-urgent"></span><span class="h-1.5 flex-1 rounded-full bg-border"></span><span class="h-3.5 w-0.5 rounded-full bg-foreground shrink-0"></span><span class="h-4 w-1 rounded-full bg-urgency-urgent shrink-0"></span></div><p class="text-caption text-muted-foreground tabular-nums">reportée du samedi 19/12 au lundi 21/12 (week-end)</p></div>
+            <div class="text-footnote text-muted-foreground space-y-1">
+              <p>Origine&nbsp;: Délai légal (14 jours après réception)</p>
+              <p class="font-medium text-foreground">Par prudence, les rappels visent le samedi 19/12</p>
+            </div>
+            <div class="pt-3 border-t border-border space-y-1.5">
+              <a href="retour-formulaire.html" class="w-full min-h-11 px-5 rounded-full bg-primary text-primary-foreground text-body font-semibold inline-flex items-center justify-center">Créer un retour</a>
+              <button type="button" class="w-full min-h-11 px-4 rounded-full text-primary text-subhead font-semibold inline-flex items-center justify-center gap-1"><span>Je garde tout</span><svg data-icon="chevron-right" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            </div>
+          </section>
+
+          <!-- Articles -->
+          <section class="space-y-2">
+            <h3 class="text-caption font-semibold uppercase tracking-wide text-muted-foreground">Articles (2)</h3>
+            <div class="rounded-lg bg-card divide-y divide-border overflow-hidden">
+              <div class="p-3.5 space-y-1" data-composant="ligne-d-article" data-variante="a-retourner">
+                <div class="flex items-start justify-between gap-2">
+                  <p class="text-subhead font-semibold text-foreground line-clamp-2">Veste coupe-vent de trail — Homme — M — Bleu nuit</p>
+                  <span class="text-subhead font-semibold text-foreground tabular-nums shrink-0">129,90&nbsp;€</span>
+                </div>
+                <p class="text-caption text-muted-foreground tabular-nums">Réf. VCV-H-M-BN · Qté 1 · Reçu le 05/12/2026</p>
+                <span class="inline-block px-2 py-0.5 rounded-full bg-warning text-warning-foreground text-caption font-semibold">À retourner</span>
+              </div>
+              <div class="p-3.5 space-y-1" data-composant="ligne-d-article" data-variante="recu">
+                <div class="flex items-start justify-between gap-2">
+                  <p class="text-subhead font-semibold text-foreground line-clamp-2">Collant long de course — M</p>
+                  <span class="text-subhead font-semibold text-foreground tabular-nums shrink-0">60,00&nbsp;€</span>
+                </div>
+                <p class="text-caption text-muted-foreground tabular-nums">Réf. CLC-M · Qté 1 · Reçu le 05/12/2026</p>
+                <span class="inline-block px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Reçu</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Colis -->
+          <section class="space-y-2">
+            <h3 class="text-caption font-semibold uppercase tracking-wide text-muted-foreground">Colis (1)</h3>
+            <div class="rounded-lg bg-card p-4 space-y-2.5" data-composant="carte-de-colis" data-variante="recu">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-subhead font-semibold text-foreground">Colissimo · <span class="font-mono">6A12345678901</span></p>
+                  <p class="text-caption text-muted-foreground tabular-nums">Reçu le sam. 05/12/2026 · 2 articles</p>
+                </div>
+                <button type="button" aria-label="Copier le suivi" class="min-h-11 min-w-11 rounded-full bg-secondary text-secondary-foreground inline-flex items-center justify-center shrink-0"><svg data-icon="copy" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+              </div>
+              <a href="commande-detail.html" class="min-h-11 px-4 rounded-full bg-secondary text-primary text-footnote font-semibold inline-flex items-center justify-center gap-1.5 w-full"><span>Suivre le colis</span><svg data-icon="external-link" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+          </section>
+
+          <!-- Retours liés & Politique -->
+          <section class="rounded-lg bg-card p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-subhead font-semibold text-foreground">Retour lié · À déclarer</h3>
+              <a href="retour-detail.html" class="text-footnote font-semibold text-primary inline-flex items-center gap-0.5"><span>Ouvrir</span><svg data-icon="chevron-right" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+            </div>
+            <p class="text-caption text-muted-foreground">Veste coupe-vent de trail · 129,90&nbsp;€ attendus</p>
+          </section>
+
+          <section class="rounded-lg bg-card p-4 space-y-2 text-footnote text-muted-foreground">
+            <p class="font-semibold text-foreground">Politique d'Altitude Running</p>
+            <p>14 jours après réception complète ; retour gratuit en point relais ou en bureau de poste ; remboursement sous 10 jours.</p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="vendeur-detail.html" class="text-primary font-semibold inline-flex items-center gap-1"><span>Portail de retour</span><svg data-icon="external-link" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+              <a href="vendeur-detail.html" class="text-primary font-semibold inline-flex items-center gap-1"><span>Page de la commande</span><svg data-icon="external-link" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+          </section>
+
+          <div class="pt-2 space-y-2 pb-6">
+            <button type="button" class="w-full min-h-11 rounded-full bg-secondary text-secondary-foreground text-subhead font-semibold">Archiver</button>
+            <button type="button" class="w-full min-h-11 rounded-full text-destructive text-subhead font-semibold">Supprimer</button>
+          </div>
+        </div>
+        
+                <nav aria-label="Navigation principale" class="mt-auto shrink-0 tabbar-surface border-t border-border px-1 pt-1.5 safe-bottom grid grid-cols-5" data-composant="barre-d-onglets" data-variante="commandes">
+          <a href="a-traiter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="inbox" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-bold inline-flex items-center justify-center tabular-nums">5</span></span>
+            <span class="text-caption font-medium">À traiter</span>
+          </a>
+          <a href="commandes.html" aria-current="page" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-primary">
+            <span class="relative"><svg data-icon="package" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <span class="text-caption font-semibold">Commandes</span>
+          </a>
+          <a href="ajouter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="plus-circle" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+            <span class="text-caption font-medium">Ajouter</span>
+          </a>
+          <a href="retours.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="rotate-ccw" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span class="text-caption font-medium">Retours</span>
+          </a>
+          <a href="plus.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="more-horizontal" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></span>
+            <span class="text-caption font-medium">Plus</span>
+          </a>
+        </nav>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Place de marché, 2 colis · clair</figcaption>
+      <div class="iphone theme-light font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+                <header class="safe-top px-2 pb-2 bg-background border-b border-border shrink-0 flex items-center justify-between gap-2" data-composant="en-tete-compact" data-variante="secondaire">
+          <a href="commandes.html" class="min-h-11 px-2 inline-flex items-center gap-1 text-body font-medium text-primary shrink-0"><svg data-icon="chevron-left" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Commandes</span></a>
+          <h1 class="text-body font-semibold text-foreground truncate">PLC-118873</h1>
+          <div class="min-w-11 flex justify-end shrink-0"></div>
+        </header>
+        <div class="flex-1 overflow-hidden px-4 py-3 space-y-4">
+          <div>
+            <p class="text-footnote text-muted-foreground">Place de marché · 108,89 € dont 4,99 € de livraison</p>
+            <h2 class="text-title font-bold text-foreground">Placéo · vendu par Cycles Rhône Pro</h2>
+          </div>
+          <section class="rounded-lg bg-card p-4 space-y-2.5" data-composant="bloc-echeance-detaille" data-variante="place-de-marche">
+      <div class="flex items-start justify-between gap-2"><div><p class="text-caption uppercase text-muted-foreground font-semibold">Échéance la plus proche</p><p class="text-title font-bold tabular-nums">ven. 01/01/2027</p></div><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-later text-urgency-later-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="later"><svg data-icon="calendar-clock" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></svg><span>Plus tard · 15 j</span></span></div>
+      <p class="text-footnote text-muted-foreground">Délai du vendeur (30 jours après réception de chaque article) · Délai légal commun&nbsp;: mer. 23/12/2026.</p>
+    </section>
+          <div class="rounded-lg bg-card divide-y divide-border">
+      <div class="p-3.5 space-y-0.5"><p class="text-subhead font-semibold">Lampe frontale 900 lumens · 79,00&nbsp;€</p><p class="text-caption text-muted-foreground tabular-nums">Colissimo 6A23456789012 · reçu le 02/12 · limite ven. 01/01/2027</p></div>
+      <div class="p-3.5 space-y-0.5"><p class="text-subhead font-semibold">Batterie de rechange · 24,90&nbsp;€</p><p class="text-caption text-muted-foreground tabular-nums">Mondial Relay 39184726 · reçu le 09/12 · limite ven. 08/01/2027</p></div>
+    </div>
+        </div>
+                <nav aria-label="Navigation principale" class="mt-auto shrink-0 tabbar-surface border-t border-border px-1 pt-1.5 safe-bottom grid grid-cols-5" data-composant="barre-d-onglets" data-variante="commandes">
+          <a href="a-traiter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="inbox" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-bold inline-flex items-center justify-center tabular-nums">5</span></span>
+            <span class="text-caption font-medium">À traiter</span>
+          </a>
+          <a href="commandes.html" aria-current="page" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-primary">
+            <span class="relative"><svg data-icon="package" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <span class="text-caption font-semibold">Commandes</span>
+          </a>
+          <a href="ajouter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="plus-circle" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+            <span class="text-caption font-medium">Ajouter</span>
+          </a>
+          <a href="retours.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="rotate-ccw" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span class="text-caption font-medium">Retours</span>
+          </a>
+          <a href="plus.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="more-horizontal" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></span>
+            <span class="text-caption font-medium">Plus</span>
+          </a>
+        </nav>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Partiellement reçue · clair</figcaption>
+      <div class="iphone theme-light font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+                <header class="safe-top px-2 pb-2 bg-background border-b border-border shrink-0 flex items-center justify-between gap-2" data-composant="en-tete-compact" data-variante="secondaire">
+          <a href="commandes.html" class="min-h-11 px-2 inline-flex items-center gap-1 text-body font-medium text-primary shrink-0"><svg data-icon="chevron-left" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Commandes</span></a>
+          <h1 class="text-body font-semibold text-foreground truncate">ML-77120</h1>
+          <div class="min-w-11 flex justify-end shrink-0"></div>
+        </header>
+        <div class="flex-1 overflow-hidden px-4 py-3 space-y-4">
+          <div>
+            <p class="text-footnote text-muted-foreground">Partiellement reçue · 158,00 € · livraison offerte</p>
+            <h2 class="text-title font-bold text-foreground">Maison Lune</h2>
+          </div>
+          <section class="rounded-lg bg-card p-4 space-y-2" data-composant="bloc-echeance-detaille" data-variante="partielle">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-none text-urgency-none-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="none"><svg data-icon="minus-circle" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg><span>Sans échéance</span></span>
+      <p class="text-subhead font-semibold text-foreground">Délai légal pas encore commencé&nbsp;: 1 article attendu</p>
+      <p class="text-footnote text-muted-foreground tabular-nums">Date du vendeur à titre indicatif&nbsp;: 13/01/2027 (Housse de couette)</p>
+    </section>
+          <div class="rounded-lg bg-card p-4 space-y-2"><p class="text-subhead font-semibold">Mondial Relay 48291034 · Attendu</p><p class="text-footnote text-muted-foreground">Taies d'oreiller 65 × 65 cm (lot de 2) · livraison prévue ven. 18/12/2026</p><button type="button" class="w-full min-h-11 rounded-full bg-primary text-primary-foreground text-body font-semibold">Marquer reçu</button></div>
+        </div>
+                <nav aria-label="Navigation principale" class="mt-auto shrink-0 tabbar-surface border-t border-border px-1 pt-1.5 safe-bottom grid grid-cols-5" data-composant="barre-d-onglets" data-variante="commandes">
+          <a href="a-traiter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="inbox" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-bold inline-flex items-center justify-center tabular-nums">5</span></span>
+            <span class="text-caption font-medium">À traiter</span>
+          </a>
+          <a href="commandes.html" aria-current="page" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-primary">
+            <span class="relative"><svg data-icon="package" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <span class="text-caption font-semibold">Commandes</span>
+          </a>
+          <a href="ajouter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="plus-circle" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+            <span class="text-caption font-medium">Ajouter</span>
+          </a>
+          <a href="retours.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="rotate-ccw" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span class="text-caption font-medium">Retours</span>
+          </a>
+          <a href="plus.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="more-horizontal" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></span>
+            <span class="text-caption font-medium">Plus</span>
+          </a>
+        </nav>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Délai dépassé · clair</figcaption>
+      <div class="iphone theme-light font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+                <header class="safe-top px-2 pb-2 bg-background border-b border-border shrink-0 flex items-center justify-between gap-2" data-composant="en-tete-compact" data-variante="secondaire">
+          <a href="commandes.html" class="min-h-11 px-2 inline-flex items-center gap-1 text-body font-medium text-primary shrink-0"><svg data-icon="chevron-left" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Commandes</span></a>
+          <h1 class="text-body font-semibold text-foreground truncate">ED-90211</h1>
+          <div class="min-w-11 flex justify-end shrink-0"></div>
+        </header>
+        <div class="flex-1 overflow-hidden px-4 py-3 space-y-4">
+          <div>
+            <p class="text-footnote text-muted-foreground">Passée le 23/11/2026 · 49,99 €</p>
+            <h2 class="text-title font-bold text-foreground">Électro Discount</h2>
+          </div>
+          <section class="rounded-lg bg-card p-4 space-y-3" data-composant="bloc-echeance-detaille" data-variante="depasse">
+      <div class="flex items-start justify-between gap-2"><div><p class="text-caption uppercase text-muted-foreground font-semibold">Délai dépassé</p><p class="text-title font-bold tabular-nums">mer. 09/12/2026</p></div><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="overdue"><svg data-icon="alert-triangle" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>En retard · 8 j</span></span></div>
+      <p class="text-footnote text-muted-foreground">Délai légal (14 jours après réception le 25/11/2026).</p>
+      <div class="pt-2 border-t border-border space-y-1.5"><button type="button" class="w-full min-h-11 rounded-full bg-primary text-primary-foreground text-body font-semibold">Je garde tout</button><button type="button" class="w-full min-h-11 rounded-full text-primary text-subhead font-semibold">Archiver</button></div>
+    </section>
+          <div class="rounded-lg bg-card p-4"><p class="text-subhead font-semibold">Clavier sans fil · 49,99&nbsp;€</p><p class="text-caption text-muted-foreground">Reçu le mer. 25/11/2026</p></div>
+        </div>
+                <nav aria-label="Navigation principale" class="mt-auto shrink-0 tabbar-surface border-t border-border px-1 pt-1.5 safe-bottom grid grid-cols-5" data-composant="barre-d-onglets" data-variante="commandes">
+          <a href="a-traiter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="inbox" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-bold inline-flex items-center justify-center tabular-nums">5</span></span>
+            <span class="text-caption font-medium">À traiter</span>
+          </a>
+          <a href="commandes.html" aria-current="page" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-primary">
+            <span class="relative"><svg data-icon="package" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <span class="text-caption font-semibold">Commandes</span>
+          </a>
+          <a href="ajouter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="plus-circle" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+            <span class="text-caption font-medium">Ajouter</span>
+          </a>
+          <a href="retours.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="rotate-ccw" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span class="text-caption font-medium">Retours</span>
+          </a>
+          <a href="plus.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="more-horizontal" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></span>
+            <span class="text-caption font-medium">Plus</span>
+          </a>
+        </nav>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Vendeur particulier · clair</figcaption>
+      <div class="iphone theme-light font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+                <header class="safe-top px-2 pb-2 bg-background border-b border-border shrink-0 flex items-center justify-between gap-2" data-composant="en-tete-compact" data-variante="secondaire">
+          <a href="commandes.html" class="min-h-11 px-2 inline-flex items-center gap-1 text-body font-medium text-primary shrink-0"><svg data-icon="chevron-left" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Commandes</span></a>
+          <h1 class="text-body font-semibold text-foreground truncate">OM-5521</h1>
+          <div class="min-w-11 flex justify-end shrink-0"></div>
+        </header>
+        <div class="flex-1 overflow-hidden px-4 py-3 space-y-4">
+          <div>
+            <p class="text-footnote text-muted-foreground">Vendeur particulier · 180,00 €</p>
+            <h2 class="text-title font-bold text-foreground">Occaz'Market · vendu par Julien R.</h2>
+          </div>
+          <section class="rounded-lg bg-card p-4 space-y-2" data-composant="bloc-echeance-detaille" data-variante="particulier">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-none text-urgency-none-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="none"><svg data-icon="minus-circle" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg><span>Sans échéance</span></span>
+      <p class="text-subhead font-semibold text-foreground">Pas de droit de rétractation&nbsp;: vendeur particulier</p>
+      <p class="text-footnote text-muted-foreground">Aucun rappel de retour programmé pour cette commande.</p>
+    </section>
+          <div class="rounded-lg bg-card p-4"><p class="text-subhead font-semibold">Montre GPS d'occasion · 180,00&nbsp;€</p><p class="text-caption text-muted-foreground">Reçue le sam. 12/12/2026</p></div>
+        </div>
+                <nav aria-label="Navigation principale" class="mt-auto shrink-0 tabbar-surface border-t border-border px-1 pt-1.5 safe-bottom grid grid-cols-5" data-composant="barre-d-onglets" data-variante="commandes">
+          <a href="a-traiter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="inbox" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-bold inline-flex items-center justify-center tabular-nums">5</span></span>
+            <span class="text-caption font-medium">À traiter</span>
+          </a>
+          <a href="commandes.html" aria-current="page" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-primary">
+            <span class="relative"><svg data-icon="package" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <span class="text-caption font-semibold">Commandes</span>
+          </a>
+          <a href="ajouter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="plus-circle" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+            <span class="text-caption font-medium">Ajouter</span>
+          </a>
+          <a href="retours.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="rotate-ccw" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span class="text-caption font-medium">Retours</span>
+          </a>
+          <a href="plus.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="more-horizontal" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></span>
+            <span class="text-caption font-medium">Plus</span>
+          </a>
+        </nav>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Tout conservé · clair</figcaption>
+      <div class="iphone theme-light font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+                <header class="safe-top px-2 pb-2 bg-background border-b border-border shrink-0 flex items-center justify-between gap-2" data-composant="en-tete-compact" data-variante="secondaire">
+          <a href="commandes.html" class="min-h-11 px-2 inline-flex items-center gap-1 text-body font-medium text-primary shrink-0"><svg data-icon="chevron-left" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Commandes</span></a>
+          <h1 class="text-body font-semibold text-foreground truncate">ED-87002</h1>
+          <div class="min-w-11 flex justify-end shrink-0"></div>
+        </header>
+        <div class="flex-1 overflow-hidden px-4 py-3 space-y-4">
+          <div>
+            <p class="text-footnote text-muted-foreground">Reçue le lun. 02/11/2026 · 1 249,00 €</p>
+            <h2 class="text-title font-bold text-foreground">Électro Discount</h2>
+          </div>
+          <section class="rounded-lg bg-card p-4 space-y-2" data-composant="bloc-echeance-detaille" data-variante="conserve">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-none text-urgency-none-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="none"><svg data-icon="minus-circle" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg><span>Sans échéance</span></span>
+      <p class="text-subhead font-semibold text-foreground">Tout conservé&nbsp;: plus de rappel</p>
+    </section>
+          <div class="rounded-lg bg-card p-4"><p class="text-subhead font-semibold">Ordinateur portable 14 pouces · 1&nbsp;249,00&nbsp;€</p><p class="text-caption text-muted-foreground">Statut&nbsp;: Conservé</p></div>
+        </div>
+                <nav aria-label="Navigation principale" class="mt-auto shrink-0 tabbar-surface border-t border-border px-1 pt-1.5 safe-bottom grid grid-cols-5" data-composant="barre-d-onglets" data-variante="commandes">
+          <a href="a-traiter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="inbox" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-bold inline-flex items-center justify-center tabular-nums">5</span></span>
+            <span class="text-caption font-medium">À traiter</span>
+          </a>
+          <a href="commandes.html" aria-current="page" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-primary">
+            <span class="relative"><svg data-icon="package" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <span class="text-caption font-semibold">Commandes</span>
+          </a>
+          <a href="ajouter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="plus-circle" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+            <span class="text-caption font-medium">Ajouter</span>
+          </a>
+          <a href="retours.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="rotate-ccw" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span class="text-caption font-medium">Retours</span>
+          </a>
+          <a href="plus.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="more-horizontal" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></span>
+            <span class="text-caption font-medium">Plus</span>
+          </a>
+        </nav>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Archivée · clair</figcaption>
+      <div class="iphone theme-light font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+                <header class="safe-top px-2 pb-2 bg-background border-b border-border shrink-0 flex items-center justify-between gap-2" data-composant="en-tete-compact" data-variante="secondaire">
+          <a href="commandes.html" class="min-h-11 px-2 inline-flex items-center gap-1 text-body font-medium text-primary shrink-0"><svg data-icon="chevron-left" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Commandes</span></a>
+          <h1 class="text-body font-semibold text-foreground truncate">AR-47390</h1>
+          <div class="min-w-11 flex justify-end shrink-0"></div>
+        </header>
+        <div class="flex-1 overflow-hidden px-4 py-3 space-y-4">
+          <div>
+            <p class="text-footnote text-muted-foreground">Archivée (lecture seule) · 75,00 €</p>
+            <h2 class="text-title font-bold text-foreground">Altitude Running</h2>
+          </div>
+          <section class="rounded-lg bg-muted p-4 space-y-3" data-composant="bandeau" data-variante="archive">
+      <p class="text-subhead font-semibold text-foreground">Commande archivée — lecture seule</p>
+      <p class="text-footnote text-muted-foreground">Gilet d'hydratation 5 L · retourné et remboursé (75,00&nbsp;€ vérifiés le 20/11/2026).</p>
+      <button type="button" class="w-full min-h-11 rounded-full bg-primary text-primary-foreground text-body font-semibold">Désarchiver</button>
+    </section>
+          
+        </div>
+                <nav aria-label="Navigation principale" class="mt-auto shrink-0 tabbar-surface border-t border-border px-1 pt-1.5 safe-bottom grid grid-cols-5" data-composant="barre-d-onglets" data-variante="commandes">
+          <a href="a-traiter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="inbox" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-bold inline-flex items-center justify-center tabular-nums">5</span></span>
+            <span class="text-caption font-medium">À traiter</span>
+          </a>
+          <a href="commandes.html" aria-current="page" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-primary">
+            <span class="relative"><svg data-icon="package" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <span class="text-caption font-semibold">Commandes</span>
+          </a>
+          <a href="ajouter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="plus-circle" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+            <span class="text-caption font-medium">Ajouter</span>
+          </a>
+          <a href="retours.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="rotate-ccw" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span class="text-caption font-medium">Retours</span>
+          </a>
+          <a href="plus.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="more-horizontal" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></span>
+            <span class="text-caption font-medium">Plus</span>
+          </a>
+        </nav>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Dialogue de suppression · clair</figcaption>
+      <div class="iphone theme-light font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+                <header class="safe-top px-2 pb-2 bg-background border-b border-border shrink-0 flex items-center justify-between gap-2" data-composant="en-tete-compact" data-variante="secondaire">
+          <a href="commandes.html" class="min-h-11 px-2 inline-flex items-center gap-1 text-body font-medium text-primary shrink-0"><svg data-icon="chevron-left" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Commandes</span></a>
+          <h1 class="text-body font-semibold text-foreground truncate">AR-48213</h1>
+          <div class="min-w-11 flex justify-end shrink-0"><a href="commande-formulaire.html" class="min-h-11 px-2 inline-flex items-center text-body font-medium text-primary">Modifier</a></div>
+        </header>
+        <div class="flex-1 overflow-hidden px-4 py-3 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-footnote text-muted-foreground">Boutique · altitude-running.fr</p>
+              <h2 class="text-title font-bold text-foreground">Altitude Running</h2>
+              <p class="text-footnote text-muted-foreground tabular-nums">Passée le sam. 28/11/2026 · 189,90&nbsp;€ (livraison offerte)</p>
+            </div>
+            <button type="button" aria-label="Copier AR-48213" class="min-h-11 min-w-11 rounded-full bg-card text-foreground inline-flex items-center justify-center shrink-0"><svg data-icon="copy" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+          </div>
+
+          <!-- Bloc d'échéance détaillé -->
+          <section class="rounded-lg bg-card p-4 space-y-3" data-composant="bloc-echeance-detaille" data-variante="report-prudence">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-caption font-semibold uppercase tracking-wide text-muted-foreground">Date limite de retour</p>
+                <p class="text-title font-bold text-foreground tabular-nums">lun. 21/12/2026</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-urgent text-urgency-urgent-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="urgent"><svg data-icon="clock" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Urgent · dans 2 jours</span></span>
+            </div>
+            <div class="space-y-1.5" data-composant="jalon-segmente" data-variante="urgent"><div class="flex items-center gap-1" aria-hidden="true"><span class="h-1.5 flex-1 rounded-full bg-urgency-urgent"></span><span class="h-1.5 flex-1 rounded-full bg-urgency-urgent"></span><span class="h-1.5 flex-1 rounded-full bg-urgency-urgent"></span><span class="h-1.5 flex-1 rounded-full bg-border"></span><span class="h-3.5 w-0.5 rounded-full bg-foreground shrink-0"></span><span class="h-4 w-1 rounded-full bg-urgency-urgent shrink-0"></span></div><p class="text-caption text-muted-foreground tabular-nums">reportée du samedi 19/12 au lundi 21/12 (week-end)</p></div>
+            <div class="text-footnote text-muted-foreground space-y-1">
+              <p>Origine&nbsp;: Délai légal (14 jours après réception)</p>
+              <p class="font-medium text-foreground">Par prudence, les rappels visent le samedi 19/12</p>
+            </div>
+            <div class="pt-3 border-t border-border space-y-1.5">
+              <a href="retour-formulaire.html" class="w-full min-h-11 px-5 rounded-full bg-primary text-primary-foreground text-body font-semibold inline-flex items-center justify-center">Créer un retour</a>
+              <button type="button" class="w-full min-h-11 px-4 rounded-full text-primary text-subhead font-semibold inline-flex items-center justify-center gap-1"><span>Je garde tout</span><svg data-icon="chevron-right" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            </div>
+          </section>
+
+          <!-- Articles -->
+          <section class="space-y-2">
+            <h3 class="text-caption font-semibold uppercase tracking-wide text-muted-foreground">Articles (2)</h3>
+            <div class="rounded-lg bg-card divide-y divide-border overflow-hidden">
+              <div class="p-3.5 space-y-1" data-composant="ligne-d-article" data-variante="a-retourner">
+                <div class="flex items-start justify-between gap-2">
+                  <p class="text-subhead font-semibold text-foreground line-clamp-2">Veste coupe-vent de trail — Homme — M — Bleu nuit</p>
+                  <span class="text-subhead font-semibold text-foreground tabular-nums shrink-0">129,90&nbsp;€</span>
+                </div>
+                <p class="text-caption text-muted-foreground tabular-nums">Réf. VCV-H-M-BN · Qté 1 · Reçu le 05/12/2026</p>
+                <span class="inline-block px-2 py-0.5 rounded-full bg-warning text-warning-foreground text-caption font-semibold">À retourner</span>
+              </div>
+              <div class="p-3.5 space-y-1" data-composant="ligne-d-article" data-variante="recu">
+                <div class="flex items-start justify-between gap-2">
+                  <p class="text-subhead font-semibold text-foreground line-clamp-2">Collant long de course — M</p>
+                  <span class="text-subhead font-semibold text-foreground tabular-nums shrink-0">60,00&nbsp;€</span>
+                </div>
+                <p class="text-caption text-muted-foreground tabular-nums">Réf. CLC-M · Qté 1 · Reçu le 05/12/2026</p>
+                <span class="inline-block px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Reçu</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Colis -->
+          <section class="space-y-2">
+            <h3 class="text-caption font-semibold uppercase tracking-wide text-muted-foreground">Colis (1)</h3>
+            <div class="rounded-lg bg-card p-4 space-y-2.5" data-composant="carte-de-colis" data-variante="recu">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-subhead font-semibold text-foreground">Colissimo · <span class="font-mono">6A12345678901</span></p>
+                  <p class="text-caption text-muted-foreground tabular-nums">Reçu le sam. 05/12/2026 · 2 articles</p>
+                </div>
+                <button type="button" aria-label="Copier le suivi" class="min-h-11 min-w-11 rounded-full bg-secondary text-secondary-foreground inline-flex items-center justify-center shrink-0"><svg data-icon="copy" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+              </div>
+              <a href="commande-detail.html" class="min-h-11 px-4 rounded-full bg-secondary text-primary text-footnote font-semibold inline-flex items-center justify-center gap-1.5 w-full"><span>Suivre le colis</span><svg data-icon="external-link" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+          </section>
+
+          <!-- Retours liés & Politique -->
+          <section class="rounded-lg bg-card p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-subhead font-semibold text-foreground">Retour lié · À déclarer</h3>
+              <a href="retour-detail.html" class="text-footnote font-semibold text-primary inline-flex items-center gap-0.5"><span>Ouvrir</span><svg data-icon="chevron-right" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+            </div>
+            <p class="text-caption text-muted-foreground">Veste coupe-vent de trail · 129,90&nbsp;€ attendus</p>
+          </section>
+
+          <section class="rounded-lg bg-card p-4 space-y-2 text-footnote text-muted-foreground">
+            <p class="font-semibold text-foreground">Politique d'Altitude Running</p>
+            <p>14 jours après réception complète ; retour gratuit en point relais ou en bureau de poste ; remboursement sous 10 jours.</p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="vendeur-detail.html" class="text-primary font-semibold inline-flex items-center gap-1"><span>Portail de retour</span><svg data-icon="external-link" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+              <a href="vendeur-detail.html" class="text-primary font-semibold inline-flex items-center gap-1"><span>Page de la commande</span><svg data-icon="external-link" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+          </section>
+
+          <div class="pt-2 space-y-2 pb-6">
+            <button type="button" class="w-full min-h-11 rounded-full bg-secondary text-secondary-foreground text-subhead font-semibold">Archiver</button>
+            <button type="button" class="w-full min-h-11 rounded-full text-destructive text-subhead font-semibold">Supprimer</button>
+          </div>
+        </div>
+        
+                <nav aria-label="Navigation principale" class="mt-auto shrink-0 tabbar-surface border-t border-border px-1 pt-1.5 safe-bottom grid grid-cols-5" data-composant="barre-d-onglets" data-variante="commandes">
+          <a href="a-traiter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="inbox" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-bold inline-flex items-center justify-center tabular-nums">5</span></span>
+            <span class="text-caption font-medium">À traiter</span>
+          </a>
+          <a href="commandes.html" aria-current="page" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-primary">
+            <span class="relative"><svg data-icon="package" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <span class="text-caption font-semibold">Commandes</span>
+          </a>
+          <a href="ajouter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="plus-circle" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+            <span class="text-caption font-medium">Ajouter</span>
+          </a>
+          <a href="retours.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="rotate-ccw" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span class="text-caption font-medium">Retours</span>
+          </a>
+          <a href="plus.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="more-horizontal" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></span>
+            <span class="text-caption font-medium">Plus</span>
+          </a>
+        </nav>
+        </div>
+        <div class="absolute inset-0 z-40 scrim-surface flex items-center justify-center p-5">
+          <div class="w-full rounded-xl bg-popover border border-border p-5 space-y-3 shadow-sheet" role="dialog" aria-modal="true" aria-label="Supprimer la commande" data-composant="dialogue-de-confirmation" data-variante="suppression">
+            <h2 class="text-headline font-bold text-popover-foreground">Supprimer AR-48213&nbsp;?</h2>
+            <p class="text-footnote text-muted-foreground">Cette suppression retirera aussi&nbsp;:</p>
+            <ul class="list-disc pl-5 text-footnote text-popover-foreground space-y-1">
+              <li>1 colis (Colissimo 6A12345678901)</li>
+              <li>1 retour lié (Veste coupe-vent de trail, à déclarer)</li>
+            </ul>
+            <div class="pt-2 space-y-2">
+              <button type="button" class="w-full min-h-11 rounded-full bg-destructive text-destructive-foreground text-body font-semibold">Supprimer</button>
+              <button type="button" class="w-full min-h-11 rounded-full bg-secondary text-secondary-foreground text-body font-semibold">Annuler</button>
+            </div>
+          </div>
+        </div>
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Message éphémère · clair</figcaption>
+      <div class="iphone theme-light font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+                <header class="safe-top px-2 pb-2 bg-background border-b border-border shrink-0 flex items-center justify-between gap-2" data-composant="en-tete-compact" data-variante="secondaire">
+          <a href="commandes.html" class="min-h-11 px-2 inline-flex items-center gap-1 text-body font-medium text-primary shrink-0"><svg data-icon="chevron-left" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Commandes</span></a>
+          <h1 class="text-body font-semibold text-foreground truncate">AR-48213</h1>
+          <div class="min-w-11 flex justify-end shrink-0"><a href="commande-formulaire.html" class="min-h-11 px-2 inline-flex items-center text-body font-medium text-primary">Modifier</a></div>
+        </header>
+        <div class="flex-1 overflow-hidden px-4 py-3 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-footnote text-muted-foreground">Boutique · altitude-running.fr</p>
+              <h2 class="text-title font-bold text-foreground">Altitude Running</h2>
+              <p class="text-footnote text-muted-foreground tabular-nums">Passée le sam. 28/11/2026 · 189,90&nbsp;€ (livraison offerte)</p>
+            </div>
+            <button type="button" aria-label="Copier AR-48213" class="min-h-11 min-w-11 rounded-full bg-card text-foreground inline-flex items-center justify-center shrink-0"><svg data-icon="copy" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+          </div>
+
+          <!-- Bloc d'échéance détaillé -->
+          <section class="rounded-lg bg-card p-4 space-y-3" data-composant="bloc-echeance-detaille" data-variante="report-prudence">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-caption font-semibold uppercase tracking-wide text-muted-foreground">Date limite de retour</p>
+                <p class="text-title font-bold text-foreground tabular-nums">lun. 21/12/2026</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-urgent text-urgency-urgent-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="urgent"><svg data-icon="clock" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Urgent · dans 2 jours</span></span>
+            </div>
+            <div class="space-y-1.5" data-composant="jalon-segmente" data-variante="urgent"><div class="flex items-center gap-1" aria-hidden="true"><span class="h-1.5 flex-1 rounded-full bg-urgency-urgent"></span><span class="h-1.5 flex-1 rounded-full bg-urgency-urgent"></span><span class="h-1.5 flex-1 rounded-full bg-urgency-urgent"></span><span class="h-1.5 flex-1 rounded-full bg-border"></span><span class="h-3.5 w-0.5 rounded-full bg-foreground shrink-0"></span><span class="h-4 w-1 rounded-full bg-urgency-urgent shrink-0"></span></div><p class="text-caption text-muted-foreground tabular-nums">reportée du samedi 19/12 au lundi 21/12 (week-end)</p></div>
+            <div class="text-footnote text-muted-foreground space-y-1">
+              <p>Origine&nbsp;: Délai légal (14 jours après réception)</p>
+              <p class="font-medium text-foreground">Par prudence, les rappels visent le samedi 19/12</p>
+            </div>
+            <div class="pt-3 border-t border-border space-y-1.5">
+              <a href="retour-formulaire.html" class="w-full min-h-11 px-5 rounded-full bg-primary text-primary-foreground text-body font-semibold inline-flex items-center justify-center">Créer un retour</a>
+              <button type="button" class="w-full min-h-11 px-4 rounded-full text-primary text-subhead font-semibold inline-flex items-center justify-center gap-1"><span>Je garde tout</span><svg data-icon="chevron-right" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            </div>
+          </section>
+
+          <!-- Articles -->
+          <section class="space-y-2">
+            <h3 class="text-caption font-semibold uppercase tracking-wide text-muted-foreground">Articles (2)</h3>
+            <div class="rounded-lg bg-card divide-y divide-border overflow-hidden">
+              <div class="p-3.5 space-y-1" data-composant="ligne-d-article" data-variante="a-retourner">
+                <div class="flex items-start justify-between gap-2">
+                  <p class="text-subhead font-semibold text-foreground line-clamp-2">Veste coupe-vent de trail — Homme — M — Bleu nuit</p>
+                  <span class="text-subhead font-semibold text-foreground tabular-nums shrink-0">129,90&nbsp;€</span>
+                </div>
+                <p class="text-caption text-muted-foreground tabular-nums">Réf. VCV-H-M-BN · Qté 1 · Reçu le 05/12/2026</p>
+                <span class="inline-block px-2 py-0.5 rounded-full bg-warning text-warning-foreground text-caption font-semibold">À retourner</span>
+              </div>
+              <div class="p-3.5 space-y-1" data-composant="ligne-d-article" data-variante="recu">
+                <div class="flex items-start justify-between gap-2">
+                  <p class="text-subhead font-semibold text-foreground line-clamp-2">Collant long de course — M</p>
+                  <span class="text-subhead font-semibold text-foreground tabular-nums shrink-0">60,00&nbsp;€</span>
+                </div>
+                <p class="text-caption text-muted-foreground tabular-nums">Réf. CLC-M · Qté 1 · Reçu le 05/12/2026</p>
+                <span class="inline-block px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Reçu</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Colis -->
+          <section class="space-y-2">
+            <h3 class="text-caption font-semibold uppercase tracking-wide text-muted-foreground">Colis (1)</h3>
+            <div class="rounded-lg bg-card p-4 space-y-2.5" data-composant="carte-de-colis" data-variante="recu">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-subhead font-semibold text-foreground">Colissimo · <span class="font-mono">6A12345678901</span></p>
+                  <p class="text-caption text-muted-foreground tabular-nums">Reçu le sam. 05/12/2026 · 2 articles</p>
+                </div>
+                <button type="button" aria-label="Copier le suivi" class="min-h-11 min-w-11 rounded-full bg-secondary text-secondary-foreground inline-flex items-center justify-center shrink-0"><svg data-icon="copy" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+              </div>
+              <a href="commande-detail.html" class="min-h-11 px-4 rounded-full bg-secondary text-primary text-footnote font-semibold inline-flex items-center justify-center gap-1.5 w-full"><span>Suivre le colis</span><svg data-icon="external-link" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+          </section>
+
+          <!-- Retours liés & Politique -->
+          <section class="rounded-lg bg-card p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-subhead font-semibold text-foreground">Retour lié · À déclarer</h3>
+              <a href="retour-detail.html" class="text-footnote font-semibold text-primary inline-flex items-center gap-0.5"><span>Ouvrir</span><svg data-icon="chevron-right" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+            </div>
+            <p class="text-caption text-muted-foreground">Veste coupe-vent de trail · 129,90&nbsp;€ attendus</p>
+          </section>
+
+          <section class="rounded-lg bg-card p-4 space-y-2 text-footnote text-muted-foreground">
+            <p class="font-semibold text-foreground">Politique d'Altitude Running</p>
+            <p>14 jours après réception complète ; retour gratuit en point relais ou en bureau de poste ; remboursement sous 10 jours.</p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="vendeur-detail.html" class="text-primary font-semibold inline-flex items-center gap-1"><span>Portail de retour</span><svg data-icon="external-link" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+              <a href="vendeur-detail.html" class="text-primary font-semibold inline-flex items-center gap-1"><span>Page de la commande</span><svg data-icon="external-link" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+          </section>
+
+          <div class="pt-2 space-y-2 pb-6">
+            <button type="button" class="w-full min-h-11 rounded-full bg-secondary text-secondary-foreground text-subhead font-semibold">Archiver</button>
+            <button type="button" class="w-full min-h-11 rounded-full text-destructive text-subhead font-semibold">Supprimer</button>
+          </div>
+        </div>
+                <div class="px-4 pb-2 shrink-0">
+          <div class="rounded-lg bg-foreground text-background px-4 py-2 flex items-center justify-between gap-2 shadow-sheet" data-composant="message-ephemere" data-variante="recu">
+            <span class="text-caption font-medium">Colis reçu le 17/12/2026</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" class="min-h-11 text-caption font-bold underline">Modifier la date</button>
+              <button type="button" class="min-h-11 text-caption font-bold underline">Annuler</button>
+            </div>
+          </div>
+        </div>
+                <nav aria-label="Navigation principale" class="mt-auto shrink-0 tabbar-surface border-t border-border px-1 pt-1.5 safe-bottom grid grid-cols-5" data-composant="barre-d-onglets" data-variante="commandes">
+          <a href="a-traiter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="inbox" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-bold inline-flex items-center justify-center tabular-nums">5</span></span>
+            <span class="text-caption font-medium">À traiter</span>
+          </a>
+          <a href="commandes.html" aria-current="page" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-primary">
+            <span class="relative"><svg data-icon="package" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <span class="text-caption font-semibold">Commandes</span>
+          </a>
+          <a href="ajouter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="plus-circle" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+            <span class="text-caption font-medium">Ajouter</span>
+          </a>
+          <a href="retours.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="rotate-ccw" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span class="text-caption font-medium">Retours</span>
+          </a>
+          <a href="plus.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="more-horizontal" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></span>
+            <span class="text-caption font-medium">Plus</span>
+          </a>
+        </nav>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Chargement · clair</figcaption>
+      <div class="iphone theme-light font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+        <header class="safe-top px-2 pb-2 bg-background border-b border-border shrink-0 flex items-center justify-between gap-2" data-composant="en-tete-compact" data-variante="secondaire">
+          <a href="commandes.html" class="min-h-11 px-2 inline-flex items-center gap-1 text-body font-medium text-primary shrink-0"><svg data-icon="chevron-left" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Commandes</span></a>
+          <h1 class="text-body font-semibold text-foreground truncate">Chargement</h1>
+          <div class="min-w-11 flex justify-end shrink-0"></div>
+        </header>        <div class="flex-1 overflow-hidden px-4 py-3 space-y-3" aria-label="Chargement en cours">
+          <div class="rounded-lg bg-card p-4 space-y-2.5" data-composant="squelette" data-variante="carte">
+            <div class="flex justify-between"><div class="h-3.5 w-20 rounded-sm bg-muted"></div><div class="h-5 w-28 rounded-full bg-muted"></div></div>
+            <div class="h-5 w-3/4 rounded-sm bg-muted"></div>
+            <div class="h-3.5 w-2/3 rounded-sm bg-muted"></div>
+            <div class="h-11 w-full rounded-full bg-muted mt-2"></div>
+          </div>
+          <div class="rounded-lg bg-card p-4 space-y-2.5" data-composant="squelette" data-variante="carte">
+            <div class="flex justify-between"><div class="h-3.5 w-20 rounded-sm bg-muted"></div><div class="h-5 w-28 rounded-full bg-muted"></div></div>
+            <div class="h-5 w-3/4 rounded-sm bg-muted"></div>
+            <div class="h-3.5 w-2/3 rounded-sm bg-muted"></div>
+            <div class="h-11 w-full rounded-full bg-muted mt-2"></div>
+          </div>
+          <div class="rounded-lg bg-card p-4 space-y-2.5" data-composant="squelette" data-variante="carte">
+            <div class="flex justify-between"><div class="h-3.5 w-20 rounded-sm bg-muted"></div><div class="h-5 w-28 rounded-full bg-muted"></div></div>
+            <div class="h-5 w-3/4 rounded-sm bg-muted"></div>
+            <div class="h-3.5 w-2/3 rounded-sm bg-muted"></div>
+            <div class="h-11 w-full rounded-full bg-muted mt-2"></div>
+          </div>
+        </div>        <nav aria-label="Navigation principale" class="mt-auto shrink-0 tabbar-surface border-t border-border px-1 pt-1.5 safe-bottom grid grid-cols-5" data-composant="barre-d-onglets" data-variante="commandes">
+          <a href="a-traiter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="inbox" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-bold inline-flex items-center justify-center tabular-nums">5</span></span>
+            <span class="text-caption font-medium">À traiter</span>
+          </a>
+          <a href="commandes.html" aria-current="page" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-primary">
+            <span class="relative"><svg data-icon="package" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <span class="text-caption font-semibold">Commandes</span>
+          </a>
+          <a href="ajouter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="plus-circle" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+            <span class="text-caption font-medium">Ajouter</span>
+          </a>
+          <a href="retours.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="rotate-ccw" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span class="text-caption font-medium">Retours</span>
+          </a>
+          <a href="plus.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="more-horizontal" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></span>
+            <span class="text-caption font-medium">Plus</span>
+          </a>
+        </nav>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Erreur · clair</figcaption>
+      <div class="iphone theme-light font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+        <header class="safe-top px-2 pb-2 bg-background border-b border-border shrink-0 flex items-center justify-between gap-2" data-composant="en-tete-compact" data-variante="secondaire">
+          <a href="commandes.html" class="min-h-11 px-2 inline-flex items-center gap-1 text-body font-medium text-primary shrink-0"><svg data-icon="chevron-left" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Commandes</span></a>
+          <h1 class="text-body font-semibold text-foreground truncate">Erreur</h1>
+          <div class="min-w-11 flex justify-end shrink-0"></div>
+        </header>        <div class="flex-1 px-4 py-8 flex items-center justify-center">
+          <div class="w-full rounded-lg bg-card p-6 text-center space-y-3" data-composant="erreur-de-chargement" data-variante="standard">
+            <span class="w-12 h-12 rounded-full bg-muted text-destructive inline-flex items-center justify-center mx-auto"><svg data-icon="alert-triangle" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+            <h2 class="text-headline font-bold text-foreground">Commande introuvable</h2>
+            <p class="text-footnote text-muted-foreground">Vérifiez votre connexion puis réessayez.</p>
+            <button type="button" class="w-full min-h-11 px-5 rounded-full bg-primary text-primary-foreground text-body font-semibold inline-flex items-center justify-center gap-2"><svg data-icon="refresh-cw" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>Réessayer</span></button>
+          </div>
+        </div>        <nav aria-label="Navigation principale" class="mt-auto shrink-0 tabbar-surface border-t border-border px-1 pt-1.5 safe-bottom grid grid-cols-5" data-composant="barre-d-onglets" data-variante="commandes">
+          <a href="a-traiter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="inbox" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-bold inline-flex items-center justify-center tabular-nums">5</span></span>
+            <span class="text-caption font-medium">À traiter</span>
+          </a>
+          <a href="commandes.html" aria-current="page" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-primary">
+            <span class="relative"><svg data-icon="package" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <span class="text-caption font-semibold">Commandes</span>
+          </a>
+          <a href="ajouter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="plus-circle" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+            <span class="text-caption font-medium">Ajouter</span>
+          </a>
+          <a href="retours.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="rotate-ccw" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span class="text-caption font-medium">Retours</span>
+          </a>
+          <a href="plus.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="more-horizontal" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></span>
+            <span class="text-caption font-medium">Plus</span>
+          </a>
+        </nav>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+  </main>
+</body>
+</html>
