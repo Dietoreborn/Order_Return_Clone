@@ -1,0 +1,24 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      mineures-et-correctifs:
+        update-types: [minor, patch]
+    open-pull-requests-limit: 5
+    ignore:
+      # typescript-eslint 8.74 exige TypeScript < 6.1 (plan, section 2.3).
+      - dependency-name: typescript
+        update-types: [version-update:semver-major, version-update:semver-minor]
+      # Types alignés sur Node 22 (.nvmrc).
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

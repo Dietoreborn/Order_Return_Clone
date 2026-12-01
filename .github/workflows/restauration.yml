@@ -1,0 +1,67 @@
+name: Restauration d'essai
+
+# Chaque dimanche : restaure le dernier artefact de sauvegarde dans un Supabase local (migrations du dépôt),
+# compare chaque table à comptes.json, puis écrit une ligne « restauration » dans journal_sauvegardes.
+on:
+  schedule:
+    - cron: "41 4 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: restauration
+  cancel-in-progress: false
+
+jobs:
+  restauration:
+    name: Restauration d'essai
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      - name: Dernière sauvegarde réussie
+        id: copie
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SAUVEGARDE_PHRASE: ${{ secrets.SAUVEGARDE_PHRASE }}
+        run: |
+          execution="$(gh run list --workflow sauvegarde.yml --status success --limit 1 \
+            --json databaseId --jq '.[0].databaseId')"
+          test -n "$execution" || { echo "Aucune sauvegarde réussie" >&2; exit 1; }
+          gh run download "$execution" --dir telechargement
+          fichier="$(find telechargement -name 'sauvegarde-*.tar.gz.gpg' | sort | tail -1)"
+          test -n "$fichier" || { echo "Artefact introuvable" >&2; exit 1; }
+          mkdir copie
+          gpg --batch --pinentry-mode loopback --passphrase-fd 3 -d "$fichier" 3<<<"$SAUVEGARDE_PHRASE" | tar -xz -C copie
+          echo "artefact=$(basename "$fichier" .tar.gz.gpg)" >>"$GITHUB_OUTPUT"
+
+      - name: Supabase local, migrations seules
+        run: |
+          npx supabase start -x studio,imgproxy,storage-api,realtime,edge-runtime,logflare,vector,mailpit,postgres-meta,supavisor
+          npx supabase db reset --local --no-seed
+
+      - name: Restauration et comparaison
+        run: bash scripts/sauvegarde/restaurer.sh copie "postgresql://postgres:postgres@127.0.0.1:54322/postgres"
+
+      - name: Journal
+        if: always()
+        env:
+          ARTEFACT: ${{ steps.copie.outputs.artefact }}
+          STATUT: ${{ job.status == 'success' && 'reussie' || 'echouee' }}
+        run: |
+          details="$(jq -cn --arg artefact "$ARTEFACT" --arg execution "$GITHUB_RUN_ID" \
+            '{artefact: $artefact, execution: $execution}')"
+          psql "$SUPABASE_DB_URL" -X -q -v ON_ERROR_STOP=1 -v statut="$STATUT" -v details="$details" <<'SQL'
+          insert into public.journal_sauvegardes (nature, statut, details) values ('restauration', :'statut', :'details'::jsonb);
+          SQL

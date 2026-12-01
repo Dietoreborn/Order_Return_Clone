@@ -1,0 +1,33 @@
+{
+  "type": "retour",
+  "version_schema": 1,
+  "commande": {
+    "numero": "AR-48213",
+    "vendeur": "Altitude Running"
+  },
+  "numero_retour": "RET-48213-1",
+  "motif": "Taille trop grande",
+  "mode_retour": "point_relais",
+  "articles": [
+    {
+      "designation": "Veste coupe-vent de trail — Homme",
+      "reference": "VCV-H-M-BN",
+      "quantite": 1
+    }
+  ],
+  "etapes": {
+    "declare_le": "2026-12-18",
+    "envoye_le": null,
+    "email_remboursement_le": null
+  },
+  "colis_retour": {
+    "transporteur": "Mondial Relay",
+    "numero_suivi": "48291077",
+    "url_etiquette": "https://suivi.transporteur.exemple/etiquette/48291077",
+    "date_limite_envoi": "2027-01-01"
+  },
+  "montant_annonce": null,
+  "devise": "EUR",
+  "notes": null,
+  "remarques": null
+}

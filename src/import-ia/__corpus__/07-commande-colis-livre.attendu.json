@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "valeurs": {
+    "articles": [
+      {
+        "statut": "recu",
+        "dateReception": "2026-12-18"
+      },
+      {
+        "statut": "recu",
+        "dateReception": "2026-12-18"
+      }
+    ]
+  }
+}
