@@ -1,0 +1,18 @@
+{
+  "type": "commande",
+  "version_schema": 1,
+  "site": {
+    "nom": "Altitude Running",
+    "domaine": "altitude-running.exemple"
+  },
+  "vendeur": {
+    "nom": "Altitude Running",
+    "domaine": "altitude-running.exemple"
+  },
+  "numero": "AR-50117",
+  "lien": null,
+  "date_commande": "2026-12-15",
+  "montant_total": 89.8,
+  "frais_livraison": 0,
+  "devise": "EUR",
+  "date_limite_retour_annonce

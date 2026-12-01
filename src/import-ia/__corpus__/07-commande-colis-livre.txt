@@ -1,0 +1,51 @@
+{
+  "type": "commande",
+  "version_schema": 1,
+  "site": {
+    "nom": "Altitude Running",
+    "domaine": "altitude-running.exemple"
+  },
+  "vendeur": {
+    "nom": "Altitude Running",
+    "domaine": "altitude-running.exemple"
+  },
+  "numero": "AR-50117",
+  "lien": null,
+  "date_commande": "2026-12-15",
+  "montant_total": 89.8,
+  "frais_livraison": 0,
+  "devise": "EUR",
+  "date_limite_retour_annoncee": null,
+  "articles": [
+    {
+      "designation": "Gants de trail",
+      "reference": "GT-L",
+      "variante": "L",
+      "quantite": 1,
+      "prix_unitaire": 29.9
+    },
+    {
+      "designation": "Bonnet thermique",
+      "reference": "BT-U",
+      "variante": null,
+      "quantite": 2,
+      "prix_unitaire": 29.95
+    }
+  ],
+  "colis": [
+    {
+      "transporteur": "Colissimo",
+      "numero_suivi": "6A98765432109",
+      "url_retrait": null,
+      "date_expedition": "2026-12-16",
+      "date_livraison_prevue": "2026-12-18",
+      "date_livraison": "2026-12-18",
+      "articles": [
+        "GT-L",
+        "BT-U"
+      ]
+    }
+  ],
+  "notes": null,
+  "remarques": null
+}

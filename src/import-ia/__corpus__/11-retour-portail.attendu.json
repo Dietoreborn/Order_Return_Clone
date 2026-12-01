@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "valeurs": {
+    "numeroRetour": "RET-48213-1",
+    "transporteurId": "t2",
+    "articles": [
+      {
+        "articleId": "a1",
+        "selectionne": true,
+        "quantite": "1"
+      },
+      {
+        "articleId": "a2",
+        "selectionne": false
+      }
+    ]
+  }
+}
