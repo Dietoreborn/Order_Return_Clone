@@ -1,0 +1,147 @@
+/* tokens.css : seule source des valeurs visuelles de Butoir (Direction G4-J : Bento Apple Store — Action Pleine Largeur). */
+
+/* Thème clair : 39 jetons du contrat + 3 jetons ajoutés (documentés dans LISEZMOI.md) */
+:root, .theme-light {
+  color-scheme: light;
+  --background: #FFFFFF;
+  --foreground: #1D1D1F;
+  --card: #F5F5F7;
+  --card-foreground: #1D1D1F;
+  --popover: #FFFFFF;
+  --popover-foreground: #1D1D1F;
+  --muted: #E8E8ED;
+  --muted-foreground: #59595E;
+  --primary: #0066CC;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E8E8ED;
+  --secondary-foreground: #1D1D1F;
+  --accent: #DFDFE6;
+  --accent-foreground: #1D1D1F;
+  --destructive: #C41E1E;
+  --destructive-foreground: #FFFFFF;
+  --border: #D8D8DF;
+  --input: #76767D;
+  --ring: #0066CC;
+  --urgency-overdue: #C41E1E;
+  --urgency-overdue-foreground: #FFFFFF;
+  --urgency-urgent: #B24C00;
+  --urgency-urgent-foreground: #FFFFFF;
+  --urgency-soon: #005EB8;
+  --urgency-soon-foreground: #FFFFFF;
+  --urgency-later: #E2E2E8;
+  --urgency-later-foreground: #3A3A40;
+  --urgency-none: #EBEBF0;
+  --urgency-none-foreground: #525258;
+  --success: #176B3A;
+  --success-foreground: #FFFFFF;
+  --warning: #F5E4B8;
+  --warning-foreground: #5C3800;
+  --info: #E1EEFA;
+  --info-foreground: #0B4680;
+  --ai-filled: #EDE9FE;
+  --ai-filled-foreground: #4B2896;
+  --elevation-card: 0 0 #0000;
+  --elevation-sheet: 0 12px 36px #00000024;
+  /* Jetons ajoutés */
+  --tabbar-bg: #FFFFFFD9;
+  --tabbar-bg-opaque: #FFFFFF;
+  --scrim: #00000073;
+}
+
+/* Thème sombre : les 39 jetons du contrat + 3 jetons ajoutés */
+.theme-dark {
+  color-scheme: dark;
+  --background: #000000;
+  --foreground: #F5F5F7;
+  --card: #1D1D1F;
+  --card-foreground: #F5F5F7;
+  --popover: #242426;
+  --popover-foreground: #F5F5F7;
+  --muted: #2C2C2E;
+  --muted-foreground: #A1A1A8;
+  --primary: #47A3FF;
+  --primary-foreground: #00172E;
+  --secondary: #2C2C2E;
+  --secondary-foreground: #F5F5F7;
+  --accent: #36363A;
+  --accent-foreground: #F5F5F7;
+  --destructive: #FF6961;
+  --destructive-foreground: #2B0404;
+  --border: #323236;
+  --input: #7A7A82;
+  --ring: #47A3FF;
+  --urgency-overdue: #FF6961;
+  --urgency-overdue-foreground: #2B0404;
+  --urgency-urgent: #FFB340;
+  --urgency-urgent-foreground: #2B1400;
+  --urgency-soon: #64B5FF;
+  --urgency-soon-foreground: #001C36;
+  --urgency-later: #2E2E33;
+  --urgency-later-foreground: #D1D1D6;
+  --urgency-none: #262629;
+  --urgency-none-foreground: #AEAEB5;
+  --success: #38D16F;
+  --success-foreground: #00260F;
+  --warning: #3B2B08;
+  --warning-foreground: #FFD580;
+  --info: #0E2945;
+  --info-foreground: #8CC8FF;
+  --ai-filled: #261B47;
+  --ai-filled-foreground: #D5C4FF;
+  --elevation-card: 0 0 #0000;
+  --elevation-sheet: 0 16px 44px #000000A6;
+  /* Jetons ajoutés */
+  --tabbar-bg: #121214D9;
+  --tabbar-bg-opaque: #121214;
+  --scrim: #000000A6;
+}
+
+/* Valeurs communes aux deux thèmes : 26 jetons */
+:root {
+  --font-family-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+  --font-family-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+  --type-caption-size: 12px;     --type-caption-leading: 16px;
+  --type-footnote-size: 13px;    --type-footnote-leading: 18px;
+  --type-subhead-size: 15px;     --type-subhead-leading: 20px;
+  --type-body-size: 17px;        --type-body-leading: 23px;
+  --type-headline-size: 19px;    --type-headline-leading: 24px;
+  --type-title-size: 24px;       --type-title-leading: 30px;
+  --type-large-title-size: 34px; --type-large-title-leading: 40px;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --space-unit: 4px;
+  --corner-sm: 10px;
+  --corner-md: 14px;
+  --corner-lg: 22px;
+  --corner-xl: 28px;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Utilitaires système liés aux préférences iOS et jetons */
+.tabbar-surface {
+  background-color: var(--tabbar-bg);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .tabbar-surface {
+    background-color: var(--tabbar-bg-opaque);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+.scrim-surface {
+  background-color: var(--scrim);
+}
+.focus-ring-demo {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
