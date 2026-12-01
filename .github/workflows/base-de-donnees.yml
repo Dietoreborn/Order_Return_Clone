@@ -1,0 +1,37 @@
+name: Base de données
+
+# Applique les migrations de supabase/migrations à la base de production.
+# Déclenchement : poussée sur main qui touche les migrations, ou à la main (première fois, reprise).
+on:
+  push:
+    branches: [main]
+    paths: ["supabase/migrations/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: base-de-donnees
+  cancel-in-progress: false
+
+jobs:
+  migrations:
+    name: Migrations
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Migrations à appliquer
+        run: npx supabase db push --remote="$SUPABASE_DB_URL" --dry-run --yes
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      - name: Application
+        run: npx supabase db push --remote="$SUPABASE_DB_URL" --yes
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}

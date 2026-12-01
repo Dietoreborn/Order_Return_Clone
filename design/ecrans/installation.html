@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Butoir · maquette · Installation</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../cadre/cadre.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-urgency-overdue: var(--urgency-overdue);
+  --color-urgency-overdue-foreground: var(--urgency-overdue-foreground);
+  --color-urgency-urgent: var(--urgency-urgent);
+  --color-urgency-urgent-foreground: var(--urgency-urgent-foreground);
+  --color-urgency-soon: var(--urgency-soon);
+  --color-urgency-soon-foreground: var(--urgency-soon-foreground);
+  --color-urgency-later: var(--urgency-later);
+  --color-urgency-later-foreground: var(--urgency-later-foreground);
+  --color-urgency-none: var(--urgency-none);
+  --color-urgency-none-foreground: var(--urgency-none-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-ai-filled: var(--ai-filled);
+  --color-ai-filled-foreground: var(--ai-filled-foreground);
+  --shadow-card: var(--elevation-card);
+  --shadow-sheet: var(--elevation-sheet);
+  --font-sans: var(--font-family-sans);
+  --font-mono: var(--font-family-mono);
+  --text-caption: var(--type-caption-size);
+  --text-caption--line-height: var(--type-caption-leading);
+  --text-footnote: var(--type-footnote-size);
+  --text-footnote--line-height: var(--type-footnote-leading);
+  --text-subhead: var(--type-subhead-size);
+  --text-subhead--line-height: var(--type-subhead-leading);
+  --text-body: var(--type-body-size);
+  --text-body--line-height: var(--type-body-leading);
+  --text-headline: var(--type-headline-size);
+  --text-headline--line-height: var(--type-headline-leading);
+  --text-title: var(--type-title-size);
+  --text-title--line-height: var(--type-title-leading);
+  --text-large-title: var(--type-large-title-size);
+  --text-large-title--line-height: var(--type-large-title-leading);
+  --font-weight-regular: var(--weight-regular);
+  --font-weight-medium: var(--weight-medium);
+  --font-weight-semibold: var(--weight-semibold);
+  --font-weight-bold: var(--weight-bold);
+  --spacing: var(--space-unit);
+  --radius-sm: var(--corner-sm);
+  --radius-md: var(--corner-md);
+  --radius-lg: var(--corner-lg);
+  --radius-xl: var(--corner-xl);
+  --ease-standard: var(--motion-ease);
+}
+  </style>
+</head>
+<body>
+  <main class="planche">
+    <figure class="etat">
+      <figcaption>Contenu · clair</figcaption>
+      <div class="iphone theme-light font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+        <div class="safe-top px-4 pb-2 bg-muted border-b border-border text-center text-caption text-muted-foreground shrink-0">Safari · butoir.exemple</div>
+        <div class="flex-1 overflow-hidden px-4 py-4 space-y-4">
+          <div class="space-y-1">
+            <h1 class="text-large-title font-bold tracking-tight text-foreground">Installer Butoir</h1>
+            <p class="text-subhead text-muted-foreground">Installez l'application sur l'écran d'accueil avant de vous connecter&nbsp;: les rappels n'arrivent que dans l'application installée.</p>
+          </div>
+          <ol class="space-y-2.5"><li class="rounded-lg bg-card p-4 flex items-start gap-3"><span class="w-7 h-7 rounded-full bg-primary text-primary-foreground text-footnote font-bold inline-flex items-center justify-center shrink-0">1</span><div class="flex-1 flex items-start justify-between gap-2"><p class="text-subhead text-foreground">Touchez le bouton Menu de la page, puis « Partager » (ou directement le bouton Partager).</p><svg data-icon="share" class="w-5 h-5 text-primary shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg></div></li><li class="rounded-lg bg-card p-4 flex items-start gap-3"><span class="w-7 h-7 rounded-full bg-primary text-primary-foreground text-footnote font-bold inline-flex items-center justify-center shrink-0">2</span><div class="flex-1 flex items-start justify-between gap-2"><p class="text-subhead text-foreground">Touchez « Sur l'écran d'accueil ».</p><svg data-icon="plus-circle" class="w-5 h-5 text-primary shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></div></li><li class="rounded-lg bg-card p-4 flex items-start gap-3"><span class="w-7 h-7 rounded-full bg-primary text-primary-foreground text-footnote font-bold inline-flex items-center justify-center shrink-0">3</span><div class="flex-1 flex items-start justify-between gap-2"><p class="text-subhead text-foreground">Laissez « Ouvrir comme app web » activé, puis touchez « Ajouter ».</p><svg data-icon="smartphone" class="w-5 h-5 text-primary shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></div></li><li class="rounded-lg bg-card p-4 flex items-start gap-3"><span class="w-7 h-7 rounded-full bg-primary text-primary-foreground text-footnote font-bold inline-flex items-center justify-center shrink-0">4</span><div class="flex-1 flex items-start justify-between gap-2"><p class="text-subhead text-foreground">Ouvrez Butoir depuis votre écran d'accueil pour vous connecter et activer les rappels.</p><svg data-icon="bell" class="w-5 h-5 text-primary shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div></li></ol>
+        </div>
+        <div class="shrink-0 bg-muted border-t border-border px-6 pt-2 safe-bottom flex items-center justify-between text-primary" aria-hidden="true">
+          <svg data-icon="chevron-left" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><svg data-icon="share" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg><svg data-icon="more-horizontal" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        </div>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Contenu · sombre</figcaption>
+      <div class="iphone theme-dark font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+        <div class="safe-top px-4 pb-2 bg-muted border-b border-border text-center text-caption text-muted-foreground shrink-0">Safari · butoir.exemple</div>
+        <div class="flex-1 overflow-hidden px-4 py-4 space-y-4">
+          <div class="space-y-1">
+            <h1 class="text-large-title font-bold tracking-tight text-foreground">Installer Butoir</h1>
+            <p class="text-subhead text-muted-foreground">Installez l'application sur l'écran d'accueil avant de vous connecter&nbsp;: les rappels n'arrivent que dans l'application installée.</p>
+          </div>
+          <ol class="space-y-2.5"><li class="rounded-lg bg-card p-4 flex items-start gap-3"><span class="w-7 h-7 rounded-full bg-primary text-primary-foreground text-footnote font-bold inline-flex items-center justify-center shrink-0">1</span><div class="flex-1 flex items-start justify-between gap-2"><p class="text-subhead text-foreground">Touchez le bouton Menu de la page, puis « Partager » (ou directement le bouton Partager).</p><svg data-icon="share" class="w-5 h-5 text-primary shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg></div></li><li class="rounded-lg bg-card p-4 flex items-start gap-3"><span class="w-7 h-7 rounded-full bg-primary text-primary-foreground text-footnote font-bold inline-flex items-center justify-center shrink-0">2</span><div class="flex-1 flex items-start justify-between gap-2"><p class="text-subhead text-foreground">Touchez « Sur l'écran d'accueil ».</p><svg data-icon="plus-circle" class="w-5 h-5 text-primary shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></div></li><li class="rounded-lg bg-card p-4 flex items-start gap-3"><span class="w-7 h-7 rounded-full bg-primary text-primary-foreground text-footnote font-bold inline-flex items-center justify-center shrink-0">3</span><div class="flex-1 flex items-start justify-between gap-2"><p class="text-subhead text-foreground">Laissez « Ouvrir comme app web » activé, puis touchez « Ajouter ».</p><svg data-icon="smartphone" class="w-5 h-5 text-primary shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></div></li><li class="rounded-lg bg-card p-4 flex items-start gap-3"><span class="w-7 h-7 rounded-full bg-primary text-primary-foreground text-footnote font-bold inline-flex items-center justify-center shrink-0">4</span><div class="flex-1 flex items-start justify-between gap-2"><p class="text-subhead text-foreground">Ouvrez Butoir depuis votre écran d'accueil pour vous connecter et activer les rappels.</p><svg data-icon="bell" class="w-5 h-5 text-primary shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div></li></ol>
+        </div>
+        <div class="shrink-0 bg-muted border-t border-border px-6 pt-2 safe-bottom flex items-center justify-between text-primary" aria-hidden="true">
+          <svg data-icon="chevron-left" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><svg data-icon="share" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg><svg data-icon="more-horizontal" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        </div>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Chargement · clair</figcaption>
+      <div class="iphone theme-light font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+        <div class="flex-1 overflow-hidden px-4 py-3 space-y-3" aria-label="Chargement en cours">
+          <div class="rounded-lg bg-card p-4 space-y-2.5" data-composant="squelette" data-variante="carte">
+            <div class="flex justify-between"><div class="h-3.5 w-20 rounded-sm bg-muted"></div><div class="h-5 w-28 rounded-full bg-muted"></div></div>
+            <div class="h-5 w-3/4 rounded-sm bg-muted"></div>
+            <div class="h-3.5 w-2/3 rounded-sm bg-muted"></div>
+            <div class="h-11 w-full rounded-full bg-muted mt-2"></div>
+          </div>
+          <div class="rounded-lg bg-card p-4 space-y-2.5" data-composant="squelette" data-variante="carte">
+            <div class="flex justify-between"><div class="h-3.5 w-20 rounded-sm bg-muted"></div><div class="h-5 w-28 rounded-full bg-muted"></div></div>
+            <div class="h-5 w-3/4 rounded-sm bg-muted"></div>
+            <div class="h-3.5 w-2/3 rounded-sm bg-muted"></div>
+            <div class="h-11 w-full rounded-full bg-muted mt-2"></div>
+          </div>
+          <div class="rounded-lg bg-card p-4 space-y-2.5" data-composant="squelette" data-variante="carte">
+            <div class="flex justify-between"><div class="h-3.5 w-20 rounded-sm bg-muted"></div><div class="h-5 w-28 rounded-full bg-muted"></div></div>
+            <div class="h-5 w-3/4 rounded-sm bg-muted"></div>
+            <div class="h-3.5 w-2/3 rounded-sm bg-muted"></div>
+            <div class="h-11 w-full rounded-full bg-muted mt-2"></div>
+          </div>
+        </div>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Erreur · clair</figcaption>
+      <div class="iphone theme-light font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+        <div class="flex-1 px-4 py-8 flex items-center justify-center">
+          <div class="w-full rounded-lg bg-card p-6 text-center space-y-3" data-composant="erreur-de-chargement" data-variante="standard">
+            <span class="w-12 h-12 rounded-full bg-muted text-destructive inline-flex items-center justify-center mx-auto"><svg data-icon="alert-triangle" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+            <h2 class="text-headline font-bold text-foreground">Page indisponible</h2>
+            <p class="text-footnote text-muted-foreground">Vérifiez votre connexion puis réessayez.</p>
+            <button type="button" class="w-full min-h-11 px-5 rounded-full bg-primary text-primary-foreground text-body font-semibold inline-flex items-center justify-center gap-2"><svg data-icon="refresh-cw" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>Réessayer</span></button>
+          </div>
+        </div>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+  </main>
+</body>
+</html>
