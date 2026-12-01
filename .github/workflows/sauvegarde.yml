@@ -1,0 +1,84 @@
+name: Sauvegarde
+
+# Chaque nuit : maintien en activité (ping), copie des données, archive chiffrée en artefact (90 jours),
+# ligne dans journal_sauvegardes. Plan, section 2.7 ; procédures dans docs/exploitation.md.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sauvegarde
+  cancel-in-progress: false
+
+jobs:
+  sauvegarde:
+    name: Sauvegarde
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      - name: Maintien en activité
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          reponse="$(curl -fsS -X POST "$SUPABASE_URL/rest/v1/rpc/ping" \
+            -H "apikey: $SUPABASE_PUBLISHABLE_KEY" -H "Content-Type: application/json" -d '{}')"
+          echo "ping : $reponse"
+          test "$reponse" = "1"
+
+      - name: Copie
+        run: bash scripts/sauvegarde/copier.sh "$SUPABASE_DB_URL" copie
+
+      - name: Archive chiffrée
+        id: archive
+        env:
+          SAUVEGARDE_PHRASE: ${{ secrets.SAUVEGARDE_PHRASE }}
+        run: |
+          test -n "$SAUVEGARDE_PHRASE" || { echo "Secret SAUVEGARDE_PHRASE absent" >&2; exit 1; }
+          nom="sauvegarde-$(date -u +%F)"
+          tar -czf "$nom.tar.gz" -C copie .
+          gpg --batch --yes --pinentry-mode loopback --passphrase-fd 3 \
+            --symmetric --cipher-algo AES256 -o "$nom.tar.gz.gpg" "$nom.tar.gz" 3<<<"$SAUVEGARDE_PHRASE"
+          rm "$nom.tar.gz"
+          echo "nom=$nom" >>"$GITHUB_OUTPUT"
+          echo "taille=$(stat -c %s "$nom.tar.gz.gpg")" >>"$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.archive.outputs.nom }}
+          path: ${{ steps.archive.outputs.nom }}.tar.gz.gpg
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
+
+      - name: Journal (réussie)
+        env:
+          NOM: ${{ steps.archive.outputs.nom }}
+          TAILLE: ${{ steps.archive.outputs.taille }}
+        run: |
+          details="$(jq -c --arg artefact "$NOM" --argjson taille "$TAILLE" --arg execution "$GITHUB_RUN_ID" \
+            '{tables: map_values(.lignes), taille_octets: $taille, artefact: $artefact, execution: $execution}' copie/comptes.json)"
+          psql "$SUPABASE_DB_URL" -X -q -v ON_ERROR_STOP=1 -v details="$details" <<'SQL'
+          insert into public.journal_sauvegardes (nature, statut, details) values ('sauvegarde', 'reussie', :'details'::jsonb);
+          SQL
+
+      - name: Journal (échouée)
+        if: failure()
+        run: |
+          details="$(jq -cn --arg execution "$GITHUB_RUN_ID" '{execution: $execution}')"
+          psql "$SUPABASE_DB_URL" -X -q -v ON_ERROR_STOP=1 -v details="$details" <<'SQL' || true
+          insert into public.journal_sauvegardes (nature, statut, details) values ('sauvegarde', 'echouee', :'details'::jsonb);
+          SQL

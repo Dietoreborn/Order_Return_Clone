@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Butoir · maquette · Ajouter ou modifier un retour</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../cadre/cadre.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-urgency-overdue: var(--urgency-overdue);
+  --color-urgency-overdue-foreground: var(--urgency-overdue-foreground);
+  --color-urgency-urgent: var(--urgency-urgent);
+  --color-urgency-urgent-foreground: var(--urgency-urgent-foreground);
+  --color-urgency-soon: var(--urgency-soon);
+  --color-urgency-soon-foreground: var(--urgency-soon-foreground);
+  --color-urgency-later: var(--urgency-later);
+  --color-urgency-later-foreground: var(--urgency-later-foreground);
+  --color-urgency-none: var(--urgency-none);
+  --color-urgency-none-foreground: var(--urgency-none-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-ai-filled: var(--ai-filled);
+  --color-ai-filled-foreground: var(--ai-filled-foreground);
+  --shadow-card: var(--elevation-card);
+  --shadow-sheet: var(--elevation-sheet);
+  --font-sans: var(--font-family-sans);
+  --font-mono: var(--font-family-mono);
+  --text-caption: var(--type-caption-size);
+  --text-caption--line-height: var(--type-caption-leading);
+  --text-footnote: var(--type-footnote-size);
+  --text-footnote--line-height: var(--type-footnote-leading);
+  --text-subhead: var(--type-subhead-size);
+  --text-subhead--line-height: var(--type-subhead-leading);
+  --text-body: var(--type-body-size);
+  --text-body--line-height: var(--type-body-leading);
+  --text-headline: var(--type-headline-size);
+  --text-headline--line-height: var(--type-headline-leading);
+  --text-title: var(--type-title-size);
+  --text-title--line-height: var(--type-title-leading);
+  --text-large-title: var(--type-large-title-size);
+  --text-large-title--line-height: var(--type-large-title-leading);
+  --font-weight-regular: var(--weight-regular);
+  --font-weight-medium: var(--weight-medium);
+  --font-weight-semibold: var(--weight-semibold);
+  --font-weight-bold: var(--weight-bold);
+  --spacing: var(--space-unit);
+  --radius-sm: var(--corner-sm);
+  --radius-md: var(--corner-md);
+  --radius-lg: var(--corner-lg);
+  --radius-xl: var(--corner-xl);
+  --ease-standard: var(--motion-ease);
+}
+  </style>
+</head>
+<body>
+  <main class="planche">
+    <figure class="etat">
+      <figcaption>Création (JSON IA) · clair</figcaption>
+      <div class="iphone theme-light font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+                <header class="safe-top px-2 pb-2 bg-popover border-b border-border shrink-0 flex items-center justify-between gap-2" data-composant="en-tete-de-feuille" data-variante="disabled">
+          <button type="button" class="min-h-11 px-2 text-body text-primary">Annuler</button>
+          <h1 class="text-body font-semibold text-popover-foreground truncate">Nouveau retour</h1>
+          <button type="button" disabled class="min-h-11 px-2 text-body font-semibold text-muted-foreground opacity-50">Enregistrer</button>
+        </header>
+        <div class="flex-1 overflow-hidden px-4 py-3 safe-bottom space-y-4">
+          <div class="p-1 rounded-full bg-card grid grid-cols-2 gap-1" role="tablist">
+            <button type="button" role="tab" aria-selected="false" class="min-h-11 rounded-full text-subhead font-semibold text-muted-foreground">Manuel</button>
+            <button type="button" role="tab" aria-selected="true" class="min-h-11 rounded-full bg-background text-foreground text-subhead font-semibold border border-border">JSON IA</button>
+          </div>
+          
+          <ol class="space-y-3" data-composant="etapes-json-ia" data-variante="retour">
+            <li class="rounded-lg bg-card p-4 space-y-2"><p class="text-subhead font-semibold">1. Copier le prompt</p><button type="button" class="w-full min-h-11 rounded-full bg-primary text-primary-foreground text-body font-semibold">Copier le prompt</button></li>
+            <li class="rounded-lg bg-card p-4"><p class="text-footnote text-muted-foreground">2. Donnez-le à votre IA avec l'e-mail de retour ou l'étiquette.</p></li>
+            <li class="rounded-lg bg-card p-4 space-y-2"><div class="flex justify-between items-center"><span class="text-subhead font-semibold">3. Réponse JSON</span><button type="button" class="min-h-11 px-2 text-subhead font-semibold text-primary">Coller</button></div><textarea rows="3" placeholder="Collez ici la réponse de l'IA" class="w-full p-3 rounded-md bg-background border border-input font-mono text-body"></textarea></li>
+            <li class="rounded-lg bg-card p-4"><button type="button" class="w-full min-h-11 rounded-full bg-muted text-muted-foreground text-body font-semibold opacity-60">Vérifier et pré-remplir</button></li>
+          </ol>
+        </div>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Création (JSON IA) · sombre</figcaption>
+      <div class="iphone theme-dark font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+                <header class="safe-top px-2 pb-2 bg-popover border-b border-border shrink-0 flex items-center justify-between gap-2" data-composant="en-tete-de-feuille" data-variante="disabled">
+          <button type="button" class="min-h-11 px-2 text-body text-primary">Annuler</button>
+          <h1 class="text-body font-semibold text-popover-foreground truncate">Nouveau retour</h1>
+          <button type="button" disabled class="min-h-11 px-2 text-body font-semibold text-muted-foreground opacity-50">Enregistrer</button>
+        </header>
+        <div class="flex-1 overflow-hidden px-4 py-3 safe-bottom space-y-4">
+          <div class="p-1 rounded-full bg-card grid grid-cols-2 gap-1" role="tablist">
+            <button type="button" role="tab" aria-selected="false" class="min-h-11 rounded-full text-subhead font-semibold text-muted-foreground">Manuel</button>
+            <button type="button" role="tab" aria-selected="true" class="min-h-11 rounded-full bg-background text-foreground text-subhead font-semibold border border-border">JSON IA</button>
+          </div>
+          
+          <ol class="space-y-3" data-composant="etapes-json-ia" data-variante="retour">
+            <li class="rounded-lg bg-card p-4 space-y-2"><p class="text-subhead font-semibold">1. Copier le prompt</p><button type="button" class="w-full min-h-11 rounded-full bg-primary text-primary-foreground text-body font-semibold">Copier le prompt</button></li>
+            <li class="rounded-lg bg-card p-4"><p class="text-footnote text-muted-foreground">2. Donnez-le à votre IA avec l'e-mail de retour ou l'étiquette.</p></li>
+            <li class="rounded-lg bg-card p-4 space-y-2"><div class="flex justify-between items-center"><span class="text-subhead font-semibold">3. Réponse JSON</span><button type="button" class="min-h-11 px-2 text-subhead font-semibold text-primary">Coller</button></div><textarea rows="3" placeholder="Collez ici la réponse de l'IA" class="w-full p-3 rounded-md bg-background border border-input font-mono text-body"></textarea></li>
+            <li class="rounded-lg bg-card p-4"><button type="button" class="w-full min-h-11 rounded-full bg-muted text-muted-foreground text-body font-semibold opacity-60">Vérifier et pré-remplir</button></li>
+          </ol>
+        </div>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Succès pré-rempli IA · clair · pleine hauteur</figcaption>
+      <div class="iphone theme-light font-sans pleine-hauteur">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+                <header class="safe-top px-2 pb-2 bg-popover border-b border-border shrink-0 flex items-center justify-between gap-2" data-composant="en-tete-de-feuille" data-variante="active">
+          <button type="button" class="min-h-11 px-2 text-body text-primary">Annuler</button>
+          <h1 class="text-body font-semibold text-popover-foreground truncate">Nouveau retour</h1>
+          <button type="button" class="min-h-11 px-2 text-body font-semibold text-primary">Enregistrer</button>
+        </header>
+        <div class="flex-1 overflow-hidden px-4 py-3 safe-bottom space-y-3">
+          <div class="p-1 rounded-full bg-card grid grid-cols-2 gap-1" role="tablist">
+            <button type="button" role="tab" aria-selected="true" class="min-h-11 rounded-full bg-background text-foreground text-subhead font-semibold border border-border">Manuel</button>
+            <button type="button" role="tab" aria-selected="false" class="min-h-11 rounded-full text-subhead font-semibold text-muted-foreground">JSON IA</button>
+          </div>
+          <div class="rounded-md bg-info text-info-foreground p-3.5 flex items-center gap-2 text-footnote font-semibold"><svg data-icon="sparkles" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg><span>Pré-rempli par l'IA&nbsp;: relisez avant d'enregistrer</span></div>
+          <div class="rounded-lg bg-card p-3.5 space-y-2" data-composant="indicateur-de-rapprochement" data-variante="articles">
+            <p class="text-footnote flex items-center gap-2"><svg data-icon="check-circle-2" class="w-4 h-4 text-success shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Article reconnu&nbsp;: <strong>Veste coupe-vent de trail (VCV-H-M-BN)</strong></span></p>
+            <p class="text-footnote flex items-center gap-2"><svg data-icon="alert-triangle" class="w-4 h-4 text-urgency-urgent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>Absent de la commande&nbsp;: <strong>choisir l'article</strong></span></p>
+          </div>
+          <div class="space-y-1"><label class="text-footnote font-semibold">Commande d'origine</label><input type="text" value="Altitude Running · AR-48213" class="w-full min-h-11 px-3.5 rounded-md bg-muted border border-border text-body" readonly /></div>
+          <div class="space-y-1"><label class="text-footnote font-semibold">Mode de retour</label><div class="flex gap-2"><button type="button" class="min-h-11 px-4 rounded-full bg-primary text-primary-foreground text-footnote font-semibold">Point relais</button><button type="button" class="min-h-11 px-4 rounded-full bg-card border border-input text-footnote">Bureau de poste</button></div></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1"><label class="text-footnote font-semibold">Attendu (€)</label><input type="text" value="129,90" class="w-full min-h-11 px-3 rounded-md bg-ai-filled border border-input text-body text-ai-filled-foreground tabular-nums" readonly /></div>
+            <div class="space-y-1"><label class="text-footnote font-semibold">Date limite d'envoi</label><input type="text" value="31/12/2026" class="w-full min-h-11 px-3 rounded-md bg-background border border-input text-body tabular-nums" readonly /></div>
+          </div>
+        </div>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Erreur JSON · clair</figcaption>
+      <div class="iphone theme-light font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+                <header class="safe-top px-2 pb-2 bg-popover border-b border-border shrink-0 flex items-center justify-between gap-2" data-composant="en-tete-de-feuille" data-variante="disabled">
+          <button type="button" class="min-h-11 px-2 text-body text-primary">Annuler</button>
+          <h1 class="text-body font-semibold text-popover-foreground truncate">Nouveau retour</h1>
+          <button type="button" disabled class="min-h-11 px-2 text-body font-semibold text-muted-foreground opacity-50">Enregistrer</button>
+        </header>
+        <div class="flex-1 overflow-hidden px-4 py-3 safe-bottom space-y-4">
+          <div class="p-1 rounded-full bg-card grid grid-cols-2 gap-1" role="tablist">
+            <button type="button" role="tab" aria-selected="false" class="min-h-11 rounded-full text-subhead font-semibold text-muted-foreground">Manuel</button>
+            <button type="button" role="tab" aria-selected="true" class="min-h-11 rounded-full bg-background text-foreground text-subhead font-semibold border border-border">JSON IA</button>
+          </div>
+          <div class="rounded-lg bg-card border border-destructive p-3.5 space-y-1.5" data-composant="liste-erreurs-validation" data-variante="json">
+  <p class="text-footnote font-bold text-destructive flex items-center gap-1.5"><svg data-icon="alert-triangle" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>Erreurs dans le JSON</span></p>
+  <p class="text-footnote text-foreground">Article 2 — Prix unitaire&nbsp;: nombre attendu, par exemple 24.90</p>
+</div>
+          <ol class="space-y-3" data-composant="etapes-json-ia" data-variante="retour">
+            <li class="rounded-lg bg-card p-4 space-y-2"><p class="text-subhead font-semibold">1. Copier le prompt</p><button type="button" class="w-full min-h-11 rounded-full bg-primary text-primary-foreground text-body font-semibold">Copier le prompt</button></li>
+            <li class="rounded-lg bg-card p-4"><p class="text-footnote text-muted-foreground">2. Donnez-le à votre IA avec l'e-mail de retour ou l'étiquette.</p></li>
+            <li class="rounded-lg bg-card p-4 space-y-2"><div class="flex justify-between items-center"><span class="text-subhead font-semibold">3. Réponse JSON</span><button type="button" class="min-h-11 px-2 text-subhead font-semibold text-primary">Coller</button></div><textarea rows="3" placeholder="Collez ici la réponse de l'IA" class="w-full p-3 rounded-md bg-background border border-input font-mono text-body"></textarea></li>
+            <li class="rounded-lg bg-card p-4"><button type="button" class="w-full min-h-11 rounded-full bg-muted text-muted-foreground text-body font-semibold opacity-60">Vérifier et pré-remplir</button></li>
+          </ol>
+        </div>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Enregistrement en cours · clair</figcaption>
+      <div class="iphone theme-light font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+        <header class="safe-top px-2 pb-2 bg-popover border-b border-border shrink-0 flex items-center justify-between gap-2" data-composant="en-tete-de-feuille" data-variante="loading">
+          <button type="button" disabled class="min-h-11 px-2 text-body text-muted-foreground opacity-50">Annuler</button>
+          <h1 class="text-body font-semibold text-popover-foreground truncate">Nouveau retour</h1>
+          <span class="min-h-11 min-w-11 inline-flex items-center justify-center text-primary" aria-label="Enregistrement en cours"><svg data-icon="loader-2" class="w-5 h-5 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg></span>
+        </header>        <div class="flex-1 overflow-hidden px-4 py-3 space-y-3" aria-label="Chargement en cours">
+          <div class="rounded-lg bg-card p-4 space-y-2.5" data-composant="squelette" data-variante="carte">
+            <div class="flex justify-between"><div class="h-3.5 w-20 rounded-sm bg-muted"></div><div class="h-5 w-28 rounded-full bg-muted"></div></div>
+            <div class="h-5 w-3/4 rounded-sm bg-muted"></div>
+            <div class="h-3.5 w-2/3 rounded-sm bg-muted"></div>
+            <div class="h-11 w-full rounded-full bg-muted mt-2"></div>
+          </div>
+          <div class="rounded-lg bg-card p-4 space-y-2.5" data-composant="squelette" data-variante="carte">
+            <div class="flex justify-between"><div class="h-3.5 w-20 rounded-sm bg-muted"></div><div class="h-5 w-28 rounded-full bg-muted"></div></div>
+            <div class="h-5 w-3/4 rounded-sm bg-muted"></div>
+            <div class="h-3.5 w-2/3 rounded-sm bg-muted"></div>
+            <div class="h-11 w-full rounded-full bg-muted mt-2"></div>
+          </div>
+        </div>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Chargement · clair</figcaption>
+      <div class="iphone theme-light font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+        <header class="safe-top px-2 pb-2 bg-popover border-b border-border shrink-0 flex items-center justify-between gap-2" data-composant="en-tete-de-feuille" data-variante="disabled">
+          <button type="button" class="min-h-11 px-2 text-body text-primary">Annuler</button>
+          <h1 class="text-body font-semibold text-popover-foreground truncate">Nouveau retour</h1>
+          <button type="button" disabled class="min-h-11 px-2 text-body font-semibold text-muted-foreground opacity-50">Enregistrer</button>
+        </header>        <div class="flex-1 overflow-hidden px-4 py-3 space-y-3" aria-label="Chargement en cours">
+          <div class="rounded-lg bg-card p-4 space-y-2.5" data-composant="squelette" data-variante="carte">
+            <div class="flex justify-between"><div class="h-3.5 w-20 rounded-sm bg-muted"></div><div class="h-5 w-28 rounded-full bg-muted"></div></div>
+            <div class="h-5 w-3/4 rounded-sm bg-muted"></div>
+            <div class="h-3.5 w-2/3 rounded-sm bg-muted"></div>
+            <div class="h-11 w-full rounded-full bg-muted mt-2"></div>
+          </div>
+          <div class="rounded-lg bg-card p-4 space-y-2.5" data-composant="squelette" data-variante="carte">
+            <div class="flex justify-between"><div class="h-3.5 w-20 rounded-sm bg-muted"></div><div class="h-5 w-28 rounded-full bg-muted"></div></div>
+            <div class="h-5 w-3/4 rounded-sm bg-muted"></div>
+            <div class="h-3.5 w-2/3 rounded-sm bg-muted"></div>
+            <div class="h-11 w-full rounded-full bg-muted mt-2"></div>
+          </div>
+        </div>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Erreur · clair</figcaption>
+      <div class="iphone theme-light font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+        <header class="safe-top px-2 pb-2 bg-popover border-b border-border shrink-0 flex items-center justify-between gap-2" data-composant="en-tete-de-feuille" data-variante="disabled">
+          <button type="button" class="min-h-11 px-2 text-body text-primary">Annuler</button>
+          <h1 class="text-body font-semibold text-popover-foreground truncate">Nouveau retour</h1>
+          <button type="button" disabled class="min-h-11 px-2 text-body font-semibold text-muted-foreground opacity-50">Enregistrer</button>
+        </header>        <div class="flex-1 px-4 py-8 flex items-center justify-center">
+          <div class="w-full rounded-lg bg-card p-6 text-center space-y-3" data-composant="erreur-de-chargement" data-variante="standard">
+            <span class="w-12 h-12 rounded-full bg-muted text-destructive inline-flex items-center justify-center mx-auto"><svg data-icon="alert-triangle" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+            <h2 class="text-headline font-bold text-foreground">Impossible d'enregistrer le retour</h2>
+            <p class="text-footnote text-muted-foreground">Vérifiez votre connexion puis réessayez.</p>
+            <button type="button" class="w-full min-h-11 px-5 rounded-full bg-primary text-primary-foreground text-body font-semibold inline-flex items-center justify-center gap-2"><svg data-icon="refresh-cw" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>Réessayer</span></button>
+          </div>
+        </div>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+  </main>
+</body>
+</html>

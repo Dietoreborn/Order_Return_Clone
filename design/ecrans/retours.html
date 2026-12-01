@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Butoir · maquette · Retours</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../cadre/cadre.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-urgency-overdue: var(--urgency-overdue);
+  --color-urgency-overdue-foreground: var(--urgency-overdue-foreground);
+  --color-urgency-urgent: var(--urgency-urgent);
+  --color-urgency-urgent-foreground: var(--urgency-urgent-foreground);
+  --color-urgency-soon: var(--urgency-soon);
+  --color-urgency-soon-foreground: var(--urgency-soon-foreground);
+  --color-urgency-later: var(--urgency-later);
+  --color-urgency-later-foreground: var(--urgency-later-foreground);
+  --color-urgency-none: var(--urgency-none);
+  --color-urgency-none-foreground: var(--urgency-none-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-ai-filled: var(--ai-filled);
+  --color-ai-filled-foreground: var(--ai-filled-foreground);
+  --shadow-card: var(--elevation-card);
+  --shadow-sheet: var(--elevation-sheet);
+  --font-sans: var(--font-family-sans);
+  --font-mono: var(--font-family-mono);
+  --text-caption: var(--type-caption-size);
+  --text-caption--line-height: var(--type-caption-leading);
+  --text-footnote: var(--type-footnote-size);
+  --text-footnote--line-height: var(--type-footnote-leading);
+  --text-subhead: var(--type-subhead-size);
+  --text-subhead--line-height: var(--type-subhead-leading);
+  --text-body: var(--type-body-size);
+  --text-body--line-height: var(--type-body-leading);
+  --text-headline: var(--type-headline-size);
+  --text-headline--line-height: var(--type-headline-leading);
+  --text-title: var(--type-title-size);
+  --text-title--line-height: var(--type-title-leading);
+  --text-large-title: var(--type-large-title-size);
+  --text-large-title--line-height: var(--type-large-title-leading);
+  --font-weight-regular: var(--weight-regular);
+  --font-weight-medium: var(--weight-medium);
+  --font-weight-semibold: var(--weight-semibold);
+  --font-weight-bold: var(--weight-bold);
+  --spacing: var(--space-unit);
+  --radius-sm: var(--corner-sm);
+  --radius-md: var(--corner-md);
+  --radius-lg: var(--corner-lg);
+  --radius-xl: var(--corner-xl);
+  --ease-standard: var(--motion-ease);
+}
+  </style>
+</head>
+<body>
+  <main class="planche">
+    <figure class="etat">
+      <figcaption>Contenu · clair</figcaption>
+      <div class="iphone theme-light font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+                <header class="safe-top px-4 pb-3 bg-background shrink-0 flex items-end justify-between gap-2" data-composant="en-tete-grand-titre" data-variante="principal">
+          <div class="min-w-0"><h1 class="text-large-title font-bold tracking-tight text-foreground">Retours</h1></div>
+          
+        </header>
+        <div class="flex-1 overflow-hidden px-4 pb-4 space-y-3">
+          
+          <div class="relative"><span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground"><svg data-icon="search" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><input type="search" placeholder="Vendeur, article ou n° de retour" aria-label="Rechercher un retour" class="w-full min-h-11 pl-10 pr-4 rounded-md bg-card border border-input text-body text-foreground placeholder:text-muted-foreground" /></div>
+          <div class="flex flex-wrap gap-2" role="tablist">
+            <button type="button" role="tab" aria-selected="true" class="min-h-11 px-4 rounded-full bg-primary text-primary-foreground text-footnote font-semibold">En cours</button>
+            <button type="button" role="tab" aria-selected="false" class="min-h-11 px-4 rounded-full bg-card text-foreground text-footnote font-medium">Terminés</button>
+            <button type="button" role="tab" aria-selected="false" class="min-h-11 px-4 rounded-full bg-card text-foreground text-footnote font-medium">Archivés</button>
+          </div>
+          <div class="space-y-3">
+                        <a href="retour-detail.html" class="block rounded-lg bg-card p-4 space-y-2.5" data-composant="carte-de-retour" data-variante="overdue">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h2 class="text-body font-semibold text-foreground truncate">Électro Discount</h2>
+                  <p class="text-subhead text-muted-foreground line-clamp-2">Écouteurs sans fil à réduction de bruit</p>
+                </div>
+                <span class="text-body font-semibold text-foreground tabular-nums shrink-0">59,99 €</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Déclaré</span><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Envoyé</span><span class="px-2 py-0.5 rounded-full bg-primary text-primary-foreground text-caption font-semibold">E-mail</span><span class="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-caption font-semibold">Vérifié</span></div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-border">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="overdue"><svg data-icon="alert-triangle" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>En retard · 9 j</span></span>
+                
+              </div>
+            </a>
+                        <a href="retour-detail.html" class="block rounded-lg bg-card p-4 space-y-2.5" data-composant="carte-de-retour" data-variante="overdue">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h2 class="text-body font-semibold text-foreground truncate">Atelier Nord</h2>
+                  <p class="text-subhead text-muted-foreground line-clamp-2">Chemise en flanelle — M — Vert forêt</p>
+                </div>
+                <span class="text-body font-semibold text-foreground tabular-nums shrink-0">54,90 €</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Déclaré</span><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Envoyé</span><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">E-mail</span><span class="px-2 py-0.5 rounded-full bg-primary text-primary-foreground text-caption font-semibold">Vérifié</span></div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-border">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="overdue"><svg data-icon="alert-triangle" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>À vérifier</span></span>
+                <span class="px-2 py-0.5 rounded-full bg-warning text-warning-foreground text-caption font-semibold tabular-nums">Écart : −5,00 €</span>
+              </div>
+            </a>
+                        <a href="retour-detail.html" class="block rounded-lg bg-card p-4 space-y-2.5" data-composant="carte-de-retour" data-variante="urgent">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h2 class="text-body font-semibold text-foreground truncate">Altitude Running</h2>
+                  <p class="text-subhead text-muted-foreground line-clamp-2">Veste coupe-vent de trail</p>
+                </div>
+                <span class="text-body font-semibold text-foreground tabular-nums shrink-0">129,90 €</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-full bg-primary text-primary-foreground text-caption font-semibold">Déclaré</span><span class="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-caption font-semibold">Envoyé</span><span class="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-caption font-semibold">E-mail</span><span class="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-caption font-semibold">Vérifié</span></div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-border">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-urgent text-urgency-urgent-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="urgent"><svg data-icon="clock" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>À déclarer · 2 j</span></span>
+                
+              </div>
+            </a>
+                        <a href="retour-detail.html" class="block rounded-lg bg-card p-4 space-y-2.5" data-composant="carte-de-retour" data-variante="later">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h2 class="text-body font-semibold text-foreground truncate">Atelier Nord</h2>
+                  <p class="text-subhead text-muted-foreground line-clamp-2">Pull col roulé en laine mérinos · RET-55102-1</p>
+                </div>
+                <span class="text-body font-semibold text-foreground tabular-nums shrink-0">89,00 €</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Déclaré</span><span class="px-2 py-0.5 rounded-full bg-primary text-primary-foreground text-caption font-semibold">Envoyé</span><span class="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-caption font-semibold">E-mail</span><span class="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-caption font-semibold">Vérifié</span></div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-border">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-later text-urgency-later-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="later"><svg data-icon="calendar-clock" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></svg><span>À envoyer · 14 j</span></span>
+                
+              </div>
+            </a>
+                        <a href="retour-detail.html" class="block rounded-lg bg-card p-4 space-y-2.5" data-composant="carte-de-retour" data-variante="success">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h2 class="text-body font-semibold text-foreground truncate">Altitude Running</h2>
+                  <p class="text-subhead text-muted-foreground line-clamp-2">Gilet d'hydratation 5 L</p>
+                </div>
+                <span class="text-body font-semibold text-foreground tabular-nums shrink-0">75,00 €</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Déclaré</span><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Envoyé</span><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">E-mail</span><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Vérifié</span></div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-border">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success text-success-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="success"><svg data-icon="check-circle-2" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Terminé</span></span>
+                
+              </div>
+            </a>
+          </div>
+        </div>
+                <nav aria-label="Navigation principale" class="mt-auto shrink-0 tabbar-surface border-t border-border px-1 pt-1.5 safe-bottom grid grid-cols-5" data-composant="barre-d-onglets" data-variante="retours">
+          <a href="a-traiter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="inbox" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-bold inline-flex items-center justify-center tabular-nums">5</span></span>
+            <span class="text-caption font-medium">À traiter</span>
+          </a>
+          <a href="commandes.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="package" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <span class="text-caption font-medium">Commandes</span>
+          </a>
+          <a href="ajouter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="plus-circle" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+            <span class="text-caption font-medium">Ajouter</span>
+          </a>
+          <a href="retours.html" aria-current="page" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-primary">
+            <span class="relative"><svg data-icon="rotate-ccw" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span class="text-caption font-semibold">Retours</span>
+          </a>
+          <a href="plus.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="more-horizontal" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></span>
+            <span class="text-caption font-medium">Plus</span>
+          </a>
+        </nav>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Contenu · sombre</figcaption>
+      <div class="iphone theme-dark font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+                <header class="safe-top px-4 pb-3 bg-background shrink-0 flex items-end justify-between gap-2" data-composant="en-tete-grand-titre" data-variante="principal">
+          <div class="min-w-0"><h1 class="text-large-title font-bold tracking-tight text-foreground">Retours</h1></div>
+          
+        </header>
+        <div class="flex-1 overflow-hidden px-4 pb-4 space-y-3">
+          
+          <div class="relative"><span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground"><svg data-icon="search" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><input type="search" placeholder="Vendeur, article ou n° de retour" aria-label="Rechercher un retour" class="w-full min-h-11 pl-10 pr-4 rounded-md bg-card border border-input text-body text-foreground placeholder:text-muted-foreground" /></div>
+          <div class="flex flex-wrap gap-2" role="tablist">
+            <button type="button" role="tab" aria-selected="true" class="min-h-11 px-4 rounded-full bg-primary text-primary-foreground text-footnote font-semibold">En cours</button>
+            <button type="button" role="tab" aria-selected="false" class="min-h-11 px-4 rounded-full bg-card text-foreground text-footnote font-medium">Terminés</button>
+            <button type="button" role="tab" aria-selected="false" class="min-h-11 px-4 rounded-full bg-card text-foreground text-footnote font-medium">Archivés</button>
+          </div>
+          <div class="space-y-3">
+                        <a href="retour-detail.html" class="block rounded-lg bg-card p-4 space-y-2.5" data-composant="carte-de-retour" data-variante="overdue">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h2 class="text-body font-semibold text-foreground truncate">Électro Discount</h2>
+                  <p class="text-subhead text-muted-foreground line-clamp-2">Écouteurs sans fil à réduction de bruit</p>
+                </div>
+                <span class="text-body font-semibold text-foreground tabular-nums shrink-0">59,99 €</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Déclaré</span><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Envoyé</span><span class="px-2 py-0.5 rounded-full bg-primary text-primary-foreground text-caption font-semibold">E-mail</span><span class="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-caption font-semibold">Vérifié</span></div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-border">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="overdue"><svg data-icon="alert-triangle" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>En retard · 9 j</span></span>
+                
+              </div>
+            </a>
+                        <a href="retour-detail.html" class="block rounded-lg bg-card p-4 space-y-2.5" data-composant="carte-de-retour" data-variante="overdue">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h2 class="text-body font-semibold text-foreground truncate">Atelier Nord</h2>
+                  <p class="text-subhead text-muted-foreground line-clamp-2">Chemise en flanelle — M — Vert forêt</p>
+                </div>
+                <span class="text-body font-semibold text-foreground tabular-nums shrink-0">54,90 €</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Déclaré</span><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Envoyé</span><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">E-mail</span><span class="px-2 py-0.5 rounded-full bg-primary text-primary-foreground text-caption font-semibold">Vérifié</span></div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-border">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="overdue"><svg data-icon="alert-triangle" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>À vérifier</span></span>
+                <span class="px-2 py-0.5 rounded-full bg-warning text-warning-foreground text-caption font-semibold tabular-nums">Écart : −5,00 €</span>
+              </div>
+            </a>
+                        <a href="retour-detail.html" class="block rounded-lg bg-card p-4 space-y-2.5" data-composant="carte-de-retour" data-variante="urgent">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h2 class="text-body font-semibold text-foreground truncate">Altitude Running</h2>
+                  <p class="text-subhead text-muted-foreground line-clamp-2">Veste coupe-vent de trail</p>
+                </div>
+                <span class="text-body font-semibold text-foreground tabular-nums shrink-0">129,90 €</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-full bg-primary text-primary-foreground text-caption font-semibold">Déclaré</span><span class="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-caption font-semibold">Envoyé</span><span class="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-caption font-semibold">E-mail</span><span class="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-caption font-semibold">Vérifié</span></div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-border">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-urgent text-urgency-urgent-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="urgent"><svg data-icon="clock" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>À déclarer · 2 j</span></span>
+                
+              </div>
+            </a>
+                        <a href="retour-detail.html" class="block rounded-lg bg-card p-4 space-y-2.5" data-composant="carte-de-retour" data-variante="later">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h2 class="text-body font-semibold text-foreground truncate">Atelier Nord</h2>
+                  <p class="text-subhead text-muted-foreground line-clamp-2">Pull col roulé en laine mérinos · RET-55102-1</p>
+                </div>
+                <span class="text-body font-semibold text-foreground tabular-nums shrink-0">89,00 €</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Déclaré</span><span class="px-2 py-0.5 rounded-full bg-primary text-primary-foreground text-caption font-semibold">Envoyé</span><span class="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-caption font-semibold">E-mail</span><span class="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-caption font-semibold">Vérifié</span></div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-border">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-later text-urgency-later-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="later"><svg data-icon="calendar-clock" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></svg><span>À envoyer · 14 j</span></span>
+                
+              </div>
+            </a>
+                        <a href="retour-detail.html" class="block rounded-lg bg-card p-4 space-y-2.5" data-composant="carte-de-retour" data-variante="success">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h2 class="text-body font-semibold text-foreground truncate">Altitude Running</h2>
+                  <p class="text-subhead text-muted-foreground line-clamp-2">Gilet d'hydratation 5 L</p>
+                </div>
+                <span class="text-body font-semibold text-foreground tabular-nums shrink-0">75,00 €</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Déclaré</span><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Envoyé</span><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">E-mail</span><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Vérifié</span></div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-border">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success text-success-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="success"><svg data-icon="check-circle-2" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Terminé</span></span>
+                
+              </div>
+            </a>
+          </div>
+        </div>
+                <nav aria-label="Navigation principale" class="mt-auto shrink-0 tabbar-surface border-t border-border px-1 pt-1.5 safe-bottom grid grid-cols-5" data-composant="barre-d-onglets" data-variante="retours">
+          <a href="a-traiter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="inbox" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-bold inline-flex items-center justify-center tabular-nums">5</span></span>
+            <span class="text-caption font-medium">À traiter</span>
+          </a>
+          <a href="commandes.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="package" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <span class="text-caption font-medium">Commandes</span>
+          </a>
+          <a href="ajouter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="plus-circle" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+            <span class="text-caption font-medium">Ajouter</span>
+          </a>
+          <a href="retours.html" aria-current="page" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-primary">
+            <span class="relative"><svg data-icon="rotate-ccw" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span class="text-caption font-semibold">Retours</span>
+          </a>
+          <a href="plus.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="more-horizontal" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></span>
+            <span class="text-caption font-medium">Plus</span>
+          </a>
+        </nav>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Contenu · clair · pleine hauteur</figcaption>
+      <div class="iphone theme-light font-sans pleine-hauteur">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+                <header class="safe-top px-4 pb-3 bg-background shrink-0 flex items-end justify-between gap-2" data-composant="en-tete-grand-titre" data-variante="principal">
+          <div class="min-w-0"><h1 class="text-large-title font-bold tracking-tight text-foreground">Retours</h1></div>
+          
+        </header>
+        <div class="flex-1 overflow-hidden px-4 pb-4 space-y-3">
+          
+          <div class="relative"><span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground"><svg data-icon="search" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><input type="search" placeholder="Vendeur, article ou n° de retour" aria-label="Rechercher un retour" class="w-full min-h-11 pl-10 pr-4 rounded-md bg-card border border-input text-body text-foreground placeholder:text-muted-foreground" /></div>
+          <div class="flex flex-wrap gap-2" role="tablist">
+            <button type="button" role="tab" aria-selected="true" class="min-h-11 px-4 rounded-full bg-primary text-primary-foreground text-footnote font-semibold">En cours</button>
+            <button type="button" role="tab" aria-selected="false" class="min-h-11 px-4 rounded-full bg-card text-foreground text-footnote font-medium">Terminés</button>
+            <button type="button" role="tab" aria-selected="false" class="min-h-11 px-4 rounded-full bg-card text-foreground text-footnote font-medium">Archivés</button>
+          </div>
+          <div class="space-y-3">
+                        <a href="retour-detail.html" class="block rounded-lg bg-card p-4 space-y-2.5" data-composant="carte-de-retour" data-variante="overdue">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h2 class="text-body font-semibold text-foreground truncate">Électro Discount</h2>
+                  <p class="text-subhead text-muted-foreground line-clamp-2">Écouteurs sans fil à réduction de bruit</p>
+                </div>
+                <span class="text-body font-semibold text-foreground tabular-nums shrink-0">59,99 €</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Déclaré</span><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Envoyé</span><span class="px-2 py-0.5 rounded-full bg-primary text-primary-foreground text-caption font-semibold">E-mail</span><span class="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-caption font-semibold">Vérifié</span></div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-border">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="overdue"><svg data-icon="alert-triangle" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>En retard · 9 j</span></span>
+                
+              </div>
+            </a>
+                        <a href="retour-detail.html" class="block rounded-lg bg-card p-4 space-y-2.5" data-composant="carte-de-retour" data-variante="overdue">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h2 class="text-body font-semibold text-foreground truncate">Atelier Nord</h2>
+                  <p class="text-subhead text-muted-foreground line-clamp-2">Chemise en flanelle — M — Vert forêt</p>
+                </div>
+                <span class="text-body font-semibold text-foreground tabular-nums shrink-0">54,90 €</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Déclaré</span><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Envoyé</span><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">E-mail</span><span class="px-2 py-0.5 rounded-full bg-primary text-primary-foreground text-caption font-semibold">Vérifié</span></div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-border">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="overdue"><svg data-icon="alert-triangle" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>À vérifier</span></span>
+                <span class="px-2 py-0.5 rounded-full bg-warning text-warning-foreground text-caption font-semibold tabular-nums">Écart : −5,00 €</span>
+              </div>
+            </a>
+                        <a href="retour-detail.html" class="block rounded-lg bg-card p-4 space-y-2.5" data-composant="carte-de-retour" data-variante="urgent">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h2 class="text-body font-semibold text-foreground truncate">Altitude Running</h2>
+                  <p class="text-subhead text-muted-foreground line-clamp-2">Veste coupe-vent de trail</p>
+                </div>
+                <span class="text-body font-semibold text-foreground tabular-nums shrink-0">129,90 €</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-full bg-primary text-primary-foreground text-caption font-semibold">Déclaré</span><span class="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-caption font-semibold">Envoyé</span><span class="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-caption font-semibold">E-mail</span><span class="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-caption font-semibold">Vérifié</span></div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-border">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-urgent text-urgency-urgent-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="urgent"><svg data-icon="clock" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>À déclarer · 2 j</span></span>
+                
+              </div>
+            </a>
+                        <a href="retour-detail.html" class="block rounded-lg bg-card p-4 space-y-2.5" data-composant="carte-de-retour" data-variante="later">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h2 class="text-body font-semibold text-foreground truncate">Atelier Nord</h2>
+                  <p class="text-subhead text-muted-foreground line-clamp-2">Pull col roulé en laine mérinos · RET-55102-1</p>
+                </div>
+                <span class="text-body font-semibold text-foreground tabular-nums shrink-0">89,00 €</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Déclaré</span><span class="px-2 py-0.5 rounded-full bg-primary text-primary-foreground text-caption font-semibold">Envoyé</span><span class="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-caption font-semibold">E-mail</span><span class="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-caption font-semibold">Vérifié</span></div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-border">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-later text-urgency-later-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="later"><svg data-icon="calendar-clock" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></svg><span>À envoyer · 14 j</span></span>
+                
+              </div>
+            </a>
+                        <a href="retour-detail.html" class="block rounded-lg bg-card p-4 space-y-2.5" data-composant="carte-de-retour" data-variante="success">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h2 class="text-body font-semibold text-foreground truncate">Altitude Running</h2>
+                  <p class="text-subhead text-muted-foreground line-clamp-2">Gilet d'hydratation 5 L</p>
+                </div>
+                <span class="text-body font-semibold text-foreground tabular-nums shrink-0">75,00 €</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Déclaré</span><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Envoyé</span><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">E-mail</span><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Vérifié</span></div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-border">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success text-success-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="success"><svg data-icon="check-circle-2" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Terminé</span></span>
+                
+              </div>
+            </a>
+          </div>
+        </div>
+                <nav aria-label="Navigation principale" class="mt-auto shrink-0 tabbar-surface border-t border-border px-1 pt-1.5 safe-bottom grid grid-cols-5" data-composant="barre-d-onglets" data-variante="retours">
+          <a href="a-traiter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="inbox" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-bold inline-flex items-center justify-center tabular-nums">5</span></span>
+            <span class="text-caption font-medium">À traiter</span>
+          </a>
+          <a href="commandes.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="package" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <span class="text-caption font-medium">Commandes</span>
+          </a>
+          <a href="ajouter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="plus-circle" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+            <span class="text-caption font-medium">Ajouter</span>
+          </a>
+          <a href="retours.html" aria-current="page" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-primary">
+            <span class="relative"><svg data-icon="rotate-ccw" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span class="text-caption font-semibold">Retours</span>
+          </a>
+          <a href="plus.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="more-horizontal" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></span>
+            <span class="text-caption font-medium">Plus</span>
+          </a>
+        </nav>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Vide · clair</figcaption>
+      <div class="iphone theme-light font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+                <header class="safe-top px-4 pb-3 bg-background shrink-0 flex items-end justify-between gap-2" data-composant="en-tete-grand-titre" data-variante="principal">
+          <div class="min-w-0"><h1 class="text-large-title font-bold tracking-tight text-foreground">Retours</h1></div>
+          
+        </header>
+        <div class="flex-1 px-4 flex items-center justify-center"><div class="w-full rounded-lg bg-card p-6 text-center space-y-3"><h2 class="text-headline font-bold">Aucun retour en cours</h2><p class="text-footnote text-muted-foreground">Créez un retour depuis une commande reçue.</p><a href="retour-formulaire.html" class="w-full min-h-11 rounded-full bg-primary text-primary-foreground text-body font-semibold inline-flex items-center justify-center">Créer un retour</a></div></div>
+                <nav aria-label="Navigation principale" class="mt-auto shrink-0 tabbar-surface border-t border-border px-1 pt-1.5 safe-bottom grid grid-cols-5" data-composant="barre-d-onglets" data-variante="retours">
+          <a href="a-traiter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="inbox" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-bold inline-flex items-center justify-center tabular-nums">5</span></span>
+            <span class="text-caption font-medium">À traiter</span>
+          </a>
+          <a href="commandes.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="package" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <span class="text-caption font-medium">Commandes</span>
+          </a>
+          <a href="ajouter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="plus-circle" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+            <span class="text-caption font-medium">Ajouter</span>
+          </a>
+          <a href="retours.html" aria-current="page" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-primary">
+            <span class="relative"><svg data-icon="rotate-ccw" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span class="text-caption font-semibold">Retours</span>
+          </a>
+          <a href="plus.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="more-horizontal" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></span>
+            <span class="text-caption font-medium">Plus</span>
+          </a>
+        </nav>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Aucun résultat · clair</figcaption>
+      <div class="iphone theme-light font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+                <header class="safe-top px-4 pb-3 bg-background shrink-0 flex items-end justify-between gap-2" data-composant="en-tete-grand-titre" data-variante="principal">
+          <div class="min-w-0"><h1 class="text-large-title font-bold tracking-tight text-foreground">Retours</h1></div>
+          
+        </header>
+        <div class="flex-1 px-4 space-y-4"><input type="search" value="Casque" aria-label="Rechercher" class="w-full min-h-11 px-4 rounded-md bg-card border border-input text-body" readonly /><div class="rounded-lg bg-card p-6 text-center space-y-3"><h2 class="text-headline font-bold">Aucun résultat</h2><button type="button" class="w-full min-h-11 rounded-full bg-secondary text-secondary-foreground text-body font-semibold">Effacer la recherche</button></div></div>
+                <nav aria-label="Navigation principale" class="mt-auto shrink-0 tabbar-surface border-t border-border px-1 pt-1.5 safe-bottom grid grid-cols-5" data-composant="barre-d-onglets" data-variante="retours">
+          <a href="a-traiter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="inbox" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-bold inline-flex items-center justify-center tabular-nums">5</span></span>
+            <span class="text-caption font-medium">À traiter</span>
+          </a>
+          <a href="commandes.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="package" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <span class="text-caption font-medium">Commandes</span>
+          </a>
+          <a href="ajouter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="plus-circle" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+            <span class="text-caption font-medium">Ajouter</span>
+          </a>
+          <a href="retours.html" aria-current="page" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-primary">
+            <span class="relative"><svg data-icon="rotate-ccw" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span class="text-caption font-semibold">Retours</span>
+          </a>
+          <a href="plus.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="more-horizontal" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></span>
+            <span class="text-caption font-medium">Plus</span>
+          </a>
+        </nav>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Alerte · clair</figcaption>
+      <div class="iphone theme-light font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+                <header class="safe-top px-4 pb-3 bg-background shrink-0 flex items-end justify-between gap-2" data-composant="en-tete-grand-titre" data-variante="principal">
+          <div class="min-w-0"><h1 class="text-large-title font-bold tracking-tight text-foreground">Retours</h1></div>
+          
+        </header>
+        <div class="flex-1 overflow-hidden px-4 pb-4 space-y-3">
+          <div class="rounded-md bg-destructive text-destructive-foreground p-3.5 flex items-center gap-2.5"><svg data-icon="alert-triangle" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><p class="text-footnote font-semibold">1 remboursement en retard</p></div>
+          <div class="relative"><span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground"><svg data-icon="search" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><input type="search" placeholder="Vendeur, article ou n° de retour" aria-label="Rechercher un retour" class="w-full min-h-11 pl-10 pr-4 rounded-md bg-card border border-input text-body text-foreground placeholder:text-muted-foreground" /></div>
+          <div class="flex flex-wrap gap-2" role="tablist">
+            <button type="button" role="tab" aria-selected="true" class="min-h-11 px-4 rounded-full bg-primary text-primary-foreground text-footnote font-semibold">En cours</button>
+            <button type="button" role="tab" aria-selected="false" class="min-h-11 px-4 rounded-full bg-card text-foreground text-footnote font-medium">Terminés</button>
+            <button type="button" role="tab" aria-selected="false" class="min-h-11 px-4 rounded-full bg-card text-foreground text-footnote font-medium">Archivés</button>
+          </div>
+          <div class="space-y-3">
+                        <a href="retour-detail.html" class="block rounded-lg bg-card p-4 space-y-2.5" data-composant="carte-de-retour" data-variante="overdue">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h2 class="text-body font-semibold text-foreground truncate">Électro Discount</h2>
+                  <p class="text-subhead text-muted-foreground line-clamp-2">Écouteurs sans fil à réduction de bruit</p>
+                </div>
+                <span class="text-body font-semibold text-foreground tabular-nums shrink-0">59,99 €</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Déclaré</span><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Envoyé</span><span class="px-2 py-0.5 rounded-full bg-primary text-primary-foreground text-caption font-semibold">E-mail</span><span class="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-caption font-semibold">Vérifié</span></div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-border">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="overdue"><svg data-icon="alert-triangle" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>En retard · 9 j</span></span>
+                
+              </div>
+            </a>
+                        <a href="retour-detail.html" class="block rounded-lg bg-card p-4 space-y-2.5" data-composant="carte-de-retour" data-variante="overdue">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h2 class="text-body font-semibold text-foreground truncate">Atelier Nord</h2>
+                  <p class="text-subhead text-muted-foreground line-clamp-2">Chemise en flanelle — M — Vert forêt</p>
+                </div>
+                <span class="text-body font-semibold text-foreground tabular-nums shrink-0">54,90 €</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Déclaré</span><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Envoyé</span><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">E-mail</span><span class="px-2 py-0.5 rounded-full bg-primary text-primary-foreground text-caption font-semibold">Vérifié</span></div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-border">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="overdue"><svg data-icon="alert-triangle" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>À vérifier</span></span>
+                <span class="px-2 py-0.5 rounded-full bg-warning text-warning-foreground text-caption font-semibold tabular-nums">Écart : −5,00 €</span>
+              </div>
+            </a>
+                        <a href="retour-detail.html" class="block rounded-lg bg-card p-4 space-y-2.5" data-composant="carte-de-retour" data-variante="urgent">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h2 class="text-body font-semibold text-foreground truncate">Altitude Running</h2>
+                  <p class="text-subhead text-muted-foreground line-clamp-2">Veste coupe-vent de trail</p>
+                </div>
+                <span class="text-body font-semibold text-foreground tabular-nums shrink-0">129,90 €</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-full bg-primary text-primary-foreground text-caption font-semibold">Déclaré</span><span class="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-caption font-semibold">Envoyé</span><span class="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-caption font-semibold">E-mail</span><span class="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-caption font-semibold">Vérifié</span></div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-border">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-urgent text-urgency-urgent-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="urgent"><svg data-icon="clock" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>À déclarer · 2 j</span></span>
+                
+              </div>
+            </a>
+                        <a href="retour-detail.html" class="block rounded-lg bg-card p-4 space-y-2.5" data-composant="carte-de-retour" data-variante="later">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h2 class="text-body font-semibold text-foreground truncate">Atelier Nord</h2>
+                  <p class="text-subhead text-muted-foreground line-clamp-2">Pull col roulé en laine mérinos · RET-55102-1</p>
+                </div>
+                <span class="text-body font-semibold text-foreground tabular-nums shrink-0">89,00 €</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Déclaré</span><span class="px-2 py-0.5 rounded-full bg-primary text-primary-foreground text-caption font-semibold">Envoyé</span><span class="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-caption font-semibold">E-mail</span><span class="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-caption font-semibold">Vérifié</span></div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-border">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-urgency-later text-urgency-later-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="later"><svg data-icon="calendar-clock" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></svg><span>À envoyer · 14 j</span></span>
+                
+              </div>
+            </a>
+                        <a href="retour-detail.html" class="block rounded-lg bg-card p-4 space-y-2.5" data-composant="carte-de-retour" data-variante="success">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h2 class="text-body font-semibold text-foreground truncate">Altitude Running</h2>
+                  <p class="text-subhead text-muted-foreground line-clamp-2">Gilet d'hydratation 5 L</p>
+                </div>
+                <span class="text-body font-semibold text-foreground tabular-nums shrink-0">75,00 €</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Déclaré</span><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Envoyé</span><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">E-mail</span><span class="px-2 py-0.5 rounded-full bg-success text-success-foreground text-caption font-semibold">Vérifié</span></div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-border">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success text-success-foreground text-caption font-semibold tabular-nums shrink-0" data-composant="puce-echeance" data-variante="success"><svg data-icon="check-circle-2" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Terminé</span></span>
+                
+              </div>
+            </a>
+          </div>
+        </div>
+                <nav aria-label="Navigation principale" class="mt-auto shrink-0 tabbar-surface border-t border-border px-1 pt-1.5 safe-bottom grid grid-cols-5" data-composant="barre-d-onglets" data-variante="retours">
+          <a href="a-traiter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="inbox" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-bold inline-flex items-center justify-center tabular-nums">5</span></span>
+            <span class="text-caption font-medium">À traiter</span>
+          </a>
+          <a href="commandes.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="package" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <span class="text-caption font-medium">Commandes</span>
+          </a>
+          <a href="ajouter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="plus-circle" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+            <span class="text-caption font-medium">Ajouter</span>
+          </a>
+          <a href="retours.html" aria-current="page" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-primary">
+            <span class="relative"><svg data-icon="rotate-ccw" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span class="text-caption font-semibold">Retours</span>
+          </a>
+          <a href="plus.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="more-horizontal" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></span>
+            <span class="text-caption font-medium">Plus</span>
+          </a>
+        </nav>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Chargement · clair</figcaption>
+      <div class="iphone theme-light font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+        <header class="safe-top px-4 pb-3 bg-background shrink-0 flex items-end justify-between gap-2" data-composant="en-tete-grand-titre" data-variante="principal">
+          <div class="min-w-0"><h1 class="text-large-title font-bold tracking-tight text-foreground">Retours</h1></div>
+          
+        </header>        <div class="flex-1 overflow-hidden px-4 py-3 space-y-3" aria-label="Chargement en cours">
+          <div class="rounded-lg bg-card p-4 space-y-2.5" data-composant="squelette" data-variante="carte">
+            <div class="flex justify-between"><div class="h-3.5 w-20 rounded-sm bg-muted"></div><div class="h-5 w-28 rounded-full bg-muted"></div></div>
+            <div class="h-5 w-3/4 rounded-sm bg-muted"></div>
+            <div class="h-3.5 w-2/3 rounded-sm bg-muted"></div>
+            <div class="h-11 w-full rounded-full bg-muted mt-2"></div>
+          </div>
+          <div class="rounded-lg bg-card p-4 space-y-2.5" data-composant="squelette" data-variante="carte">
+            <div class="flex justify-between"><div class="h-3.5 w-20 rounded-sm bg-muted"></div><div class="h-5 w-28 rounded-full bg-muted"></div></div>
+            <div class="h-5 w-3/4 rounded-sm bg-muted"></div>
+            <div class="h-3.5 w-2/3 rounded-sm bg-muted"></div>
+            <div class="h-11 w-full rounded-full bg-muted mt-2"></div>
+          </div>
+          <div class="rounded-lg bg-card p-4 space-y-2.5" data-composant="squelette" data-variante="carte">
+            <div class="flex justify-between"><div class="h-3.5 w-20 rounded-sm bg-muted"></div><div class="h-5 w-28 rounded-full bg-muted"></div></div>
+            <div class="h-5 w-3/4 rounded-sm bg-muted"></div>
+            <div class="h-3.5 w-2/3 rounded-sm bg-muted"></div>
+            <div class="h-11 w-full rounded-full bg-muted mt-2"></div>
+          </div>
+        </div>        <nav aria-label="Navigation principale" class="mt-auto shrink-0 tabbar-surface border-t border-border px-1 pt-1.5 safe-bottom grid grid-cols-5" data-composant="barre-d-onglets" data-variante="retours">
+          <a href="a-traiter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="inbox" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-bold inline-flex items-center justify-center tabular-nums">5</span></span>
+            <span class="text-caption font-medium">À traiter</span>
+          </a>
+          <a href="commandes.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="package" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <span class="text-caption font-medium">Commandes</span>
+          </a>
+          <a href="ajouter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="plus-circle" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+            <span class="text-caption font-medium">Ajouter</span>
+          </a>
+          <a href="retours.html" aria-current="page" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-primary">
+            <span class="relative"><svg data-icon="rotate-ccw" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span class="text-caption font-semibold">Retours</span>
+          </a>
+          <a href="plus.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="more-horizontal" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></span>
+            <span class="text-caption font-medium">Plus</span>
+          </a>
+        </nav>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+    <figure class="etat">
+      <figcaption>Erreur · clair</figcaption>
+      <div class="iphone theme-light font-sans">
+        <div class="bande-haute" aria-hidden="true">9:41</div>
+        <div class="ecran flex flex-col bg-background text-foreground">
+        <header class="safe-top px-4 pb-3 bg-background shrink-0 flex items-end justify-between gap-2" data-composant="en-tete-grand-titre" data-variante="principal">
+          <div class="min-w-0"><h1 class="text-large-title font-bold tracking-tight text-foreground">Retours</h1></div>
+          
+        </header>        <div class="flex-1 px-4 py-8 flex items-center justify-center">
+          <div class="w-full rounded-lg bg-card p-6 text-center space-y-3" data-composant="erreur-de-chargement" data-variante="standard">
+            <span class="w-12 h-12 rounded-full bg-muted text-destructive inline-flex items-center justify-center mx-auto"><svg data-icon="alert-triangle" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+            <h2 class="text-headline font-bold text-foreground">Impossible de charger les retours</h2>
+            <p class="text-footnote text-muted-foreground">Vérifiez votre connexion puis réessayez.</p>
+            <button type="button" class="w-full min-h-11 px-5 rounded-full bg-primary text-primary-foreground text-body font-semibold inline-flex items-center justify-center gap-2"><svg data-icon="refresh-cw" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>Réessayer</span></button>
+          </div>
+        </div>        <nav aria-label="Navigation principale" class="mt-auto shrink-0 tabbar-surface border-t border-border px-1 pt-1.5 safe-bottom grid grid-cols-5" data-composant="barre-d-onglets" data-variante="retours">
+          <a href="a-traiter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="inbox" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-urgency-overdue text-urgency-overdue-foreground text-caption font-bold inline-flex items-center justify-center tabular-nums">5</span></span>
+            <span class="text-caption font-medium">À traiter</span>
+          </a>
+          <a href="commandes.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="package" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <span class="text-caption font-medium">Commandes</span>
+          </a>
+          <a href="ajouter.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="plus-circle" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+            <span class="text-caption font-medium">Ajouter</span>
+          </a>
+          <a href="retours.html" aria-current="page" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-primary">
+            <span class="relative"><svg data-icon="rotate-ccw" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span class="text-caption font-semibold">Retours</span>
+          </a>
+          <a href="plus.html" class="min-h-11 flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+            <span class="relative"><svg data-icon="more-horizontal" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></span>
+            <span class="text-caption font-medium">Plus</span>
+          </a>
+        </nav>
+        </div>
+
+        <div class="bande-basse" aria-hidden="true"></div>
+      </div>
+    </figure>
+
+  </main>
+</body>
+</html>
